@@ -26,11 +26,14 @@ SITE = "https://vladi500k.github.io/FunPrint/"
 
 # --- partner / affiliate configuration (fill in, then re-run this script) -----
 AFFILIATE = {
-    "amazon_tag": "",       # Amazon.com Associates tag, e.g. "vladi500k-20"
-    "amazon_de_tag": "",    # Amazon.de (EU) Associates tag, e.g. "vladi500k-21"
-    "flipkart_affid": "",   # Flipkart affiliate id (affid)
-    "ebay_campid": "",      # eBay Partner Network campaign id
-    "aliexpress_link": "",  # full portal link, e.g. "https://s.click.aliexpress.com/e/_ABC123"
+    # Values come from environment variables when set (GitHub Actions uses repo Variables
+    # AMAZON_TAG, AMAZON_DE_TAG, FLIPKART_AFFID, EBAY_CAMPID, ALIEXPRESS_LINK), so the
+    # shop pages can be regenerated without editing this file. See AFFILIATE_CHECKLIST.md.
+    "amazon_tag": os.environ.get("AMAZON_TAG", ""),            # Amazon.com, e.g. "vladi500k-20"
+    "amazon_de_tag": os.environ.get("AMAZON_DE_TAG", ""),      # Amazon.de (EU), e.g. "vladi500k-21"
+    "flipkart_affid": os.environ.get("FLIPKART_AFFID", ""),    # Flipkart affiliate id (affid)
+    "ebay_campid": os.environ.get("EBAY_CAMPID", ""),          # eBay Partner Network campaign id
+    "aliexpress_link": os.environ.get("ALIEXPRESS_LINK", ""),  # https://s.click.aliexpress.com/e/_XXXX
 }
 
 STORES = [
@@ -380,7 +383,8 @@ def main():
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             f.write(html)
         print("saved:", out, f"({len(html)} bytes)")
-    print("\naffiliate status (edit AFFILIATE at the top of this script, then re-run):")
+    print("\naffiliate status (GitHub repo Variables AMAZON_TAG, AMAZON_DE_TAG, FLIPKART_AFFID, "
+          "EBAY_CAMPID, ALIEXPRESS_LINK, or the same env vars locally):")
     for store in STORES:
         url, aff = store_url(store)
         print(f"  {'AFFILIATE' if aff else 'plain    '}  {store['id']:<11} {url}")

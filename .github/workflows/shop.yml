@@ -1,0 +1,70 @@
+name: Shop (affiliate links)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/make_shop.py"
+      - "scripts/check_links.py"
+      - ".github/workflows/shop.yml"
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday 06:17 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Affiliate ids live in GitHub > Settings > Secrets and variables > Actions > Variables
+      # (AMAZON_TAG, AMAZON_DE_TAG, FLIPKART_AFFID, EBAY_CAMPID, ALIEXPRESS_LINK).
+      # Run "workflow_dispatch" (or just push) after changing a variable.
+      - name: Regenerate shop pages (affiliate ids from repository variables)
+        env:
+          AMAZON_TAG: ${{ vars.AMAZON_TAG }}
+          AMAZON_DE_TAG: ${{ vars.AMAZON_DE_TAG }}
+          FLIPKART_AFFID: ${{ vars.FLIPKART_AFFID }}
+          EBAY_CAMPID: ${{ vars.EBAY_CAMPID }}
+          ALIEXPRESS_LINK: ${{ vars.ALIEXPRESS_LINK }}
+        run: python scripts/make_shop.py
+
+      - name: Site checks
+        run: python scripts/check_site.py
+
+      - name: Commit regenerated shop pages (only if something changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/shop/index.html docs/bg/shop/index.html
+          if git diff --cached --quiet; then
+            echo "shop pages are already up to date"
+          else
+            git commit -m "chore(shop): regenerate affiliate links from repository variables"
+            git push
+          fi
+
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check that every shop link still works
+        env:
+          AMAZON_TAG: ${{ vars.AMAZON_TAG }}
+          AMAZON_DE_TAG: ${{ vars.AMAZON_DE_TAG }}
+          FLIPKART_AFFID: ${{ vars.FLIPKART_AFFID }}
+          EBAY_CAMPID: ${{ vars.EBAY_CAMPID }}
+          ALIEXPRESS_LINK: ${{ vars.ALIEXPRESS_LINK }}
+        run: python scripts/check_links.py
