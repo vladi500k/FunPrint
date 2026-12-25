@@ -1,0 +1,22 @@
+# Runtime spool files
+spool/*
+!spool/.gitkeep
+
+# Test logs
+tests/*.log
+tests/*.err
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Windows / editors
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets
+*.env
+*.key

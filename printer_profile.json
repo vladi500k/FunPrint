@@ -1,0 +1,52 @@
+{
+  "name": "FunPrint MX06 (Mini)",
+  "aliases": ["MX06", "FunPrint Mini", "FunPrint MX06", "cat printer 58mm"],
+  "device_class": "BLE thermal printer, 58mm (portable photo/receipt printer)",
+  "ble": {
+    "service_uuid": "0000ae30-0000-1000-8000-00805f9b34fb",
+    "write_uuid": "0000ae01-0000-1000-8000-00805f9b34fb",
+    "notify_uuid": "0000ae02-0000-1000-8000-00805f9b34fb",
+    "known_address_example": "F1:12:09:BD:CB:D9"
+  },
+  "paper": {
+    "width_mm": 58,
+    "printable_width_mm": 48,
+    "dots_per_line": 384,
+    "dpi": 203,
+    "continuous": true,
+    "auto_cut": false
+  },
+  "protocol": {
+    "transport": "BLE GATT write without response",
+    "frame_hex": "51 78 <cmd> 00 <len_lo> <len_hi> <payload...> <crc8(payload)> FF",
+    "crc_poly": 7,
+    "pre_commands": [
+      ["A3", "00"],
+      ["AF", "00 45"],
+      ["A4", "33"],
+      ["BE", "01"]
+    ],
+    "row_data_cmd": "A2",
+    "end_cmd": ["A1", "45 00"],
+    "finish_cmd": ["BD", "00"],
+    "payload_max": 255,
+    "row_bytes": 48
+  },
+  "timing_ms": {
+    "pre_command_delay": 60,
+    "row_delay": 25,
+    "pause_every_100_rows_ms": 200,
+    "after_end_ms": 600,
+    "after_finish_ms": 400
+  },
+  "windows": {
+    "printer_name": "FunPrint MX06",
+    "driver": "Microsoft PS Class Driver",
+    "port": "C:\\FunPrintBridge\\spool\\print_output.ps",
+    "requires": ["Ghostscript (gswin64c)", "Python 3.12+", "bleak", "Pillow", "PyMuPDF"]
+  },
+  "continuous_mode": {
+    "description": "Pages are stitched into one long image (or a long image is printed directly), streamed row-by-row without page breaks - paper feeds continuously for any height (endless strip).",
+    "env_flag": "FPB_CONTINUOUS=1"
+  }
+}
