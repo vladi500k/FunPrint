@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunPrintBridge - print from any Windows app to FunPrint MX06 / FunPrint Mini (58 mm BLE thermal printer)</title>
+<meta name="description" content="Free open-source Windows print bridge for the FunPrint MX06 / FunPrint Mini 58 mm Bluetooth LE thermal printer: print from Word, Notepad, IrfanView or a browser, endless paper, 384 dots, no phone app.">
+<meta name="keywords" content="FunPrint MX06, FunPrint Mini, MX06 printer, cat printer, 58mm thermal printer, BLE thermal printer, Windows thermal printer driver, print from Windows to thermal printer, 384 dots, endless thermal paper, IrfanView print, Bluetooth printer bridge">
+<meta name="author" content="vladi500k">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vladi500k.github.io/FunPrint/">
+<link rel="alternate" hreflang="en" href="https://vladi500k.github.io/FunPrint/">
+<link rel="alternate" hreflang="bg" href="https://vladi500k.github.io/FunPrint/bg/">
+<link rel="alternate" hreflang="x-default" href="https://vladi500k.github.io/FunPrint/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FunPrintBridge">
+<meta property="og:title" content="FunPrintBridge - print from any Windows app to FunPrint MX06 / FunPrint Mini">
+<meta property="og:description" content="Windows print bridge for the FunPrint MX06 / FunPrint Mini 58 mm BLE thermal printer - endless paper, 384 dots, no phone app, MIT license.">
+<meta property="og:url" content="https://vladi500k.github.io/FunPrint/">
+<meta property="og:image" content="https://vladi500k.github.io/FunPrint/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="bg_BG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FunPrintBridge - FunPrint MX06 / FunPrint Mini Windows bridge">
+<meta name="twitter:description" content="Print from any Windows app to a 58 mm BLE thermal printer. Endless paper, 384 dots, MIT.">
+<meta name="twitter:image" content="https://vladi500k.github.io/FunPrint/assets/img/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FunPrintBridge",
+  "alternateName": ["FunPrint MX06 Windows bridge", "FunPrint Mini Windows driver"],
+  "description": "Print from any Windows application to the FunPrint MX06 / FunPrint Mini 58 mm Bluetooth LE thermal printer. PostScript spool file to PDF to 384-dot bitmap to BLE, with endless paper support.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.3",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "inLanguage": ["en", "bg"],
+  "url": "https://vladi500k.github.io/FunPrint/",
+  "codeRepository": "https://github.com/vladi500k/FunPrint",
+  "downloadUrl": "https://github.com/vladi500k/FunPrint/archive/refs/heads/main.zip",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">FunPrint<span>Bridge</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a href="https://github.com/vladi500k/FunPrint" rel="noopener">GitHub</a>
+      <a href="bg/" hreflang="bg" lang="bg">Български</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:0">
+    <h1>Print from <em>any Windows app</em> to a FunPrint MX06 / FunPrint Mini</h1>
+    <p class="lead">A free, open-source Windows print bridge for the 58 mm Bluetooth LE thermal printer
+      (FunPrint MX06, FunPrint Mini, "cat printer" class). Print from Word, Notepad, IrfanView, your
+      browser or PowerShell - endless paper, 384 dots, no phone app, no vendor driver.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/vladi500k/FunPrint">View on GitHub</a>
+      <a class="btn" href="#install">Install in 3 steps</a>
+      <a class="btn" href="bg/" hreflang="bg" lang="bg">Прочети на български</a>
+    </div>
+    <div class="chips">
+      <span class="chip">384 dots / 203 dpi</span>
+      <span class="chip">endless paper</span>
+      <span class="chip">Bluetooth LE</span>
+      <span class="chip">IrfanView 1:1</span>
+      <span class="chip">MIT license</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features <small>what the bridge does</small></h2>
+    <div class="grid">
+      <div class="card"><h3>Any Windows app</h3><p>Word, Notepad, IrfanView, Chrome, PowerShell - everything that can print to "FunPrint MX06".</p></div>
+      <div class="card"><h3>Bluetooth LE</h3><p>Service 0000ae30, write 0000ae01, notify 0000ae02. Cat-printer 0x51 0x78 frames with CRC8.</p></div>
+      <div class="card"><h3>Endless paper</h3><p>Rows are streamed with A2 packets; height is unlimited. 8000 rows (~1 m) verified.</p></div>
+      <div class="card"><h3>1:1 detail</h3><p>Single-bitmap pages (IrfanView, photos) are printed at native resolution - no blur.</p></div>
+      <div class="card"><h3>Auto rotate &amp; crop</h3><p>Landscape photos are rotated 90 degrees, white margins are trimmed, aspect ratio kept.</p></div>
+      <div class="card"><h3>Scripts &amp; tests</h3><p>install.ps1, fix.ps1, Start_FunPrint.bat, tests for scan, connect, print and render.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works <small>Windows print -> BLE packets</small></h2>
+    <figure>
+      <img src="assets/img/architecture.png" width="1600" height="900" loading="lazy"
+           alt="FunPrintBridge architecture: Windows app, Microsoft PS Class Driver, bridge.py, Ghostscript, PyMuPDF, Pillow, BLE GATT, FunPrint MX06 printer">
+      <figcaption>The bridge registers a virtual PostScript printer, converts every job to a 384-dot bitmap and streams it over Bluetooth LE.</figcaption>
+    </figure>
+    <table>
+      <tbody>
+        <tr><td>Printer</td><td>FunPrint MX06 / FunPrint Mini, 58 mm direct thermal</td></tr>
+        <tr><td>Print width</td><td>384 dots / 48 mm / 203 dpi, 1-bit</td></tr>
+        <tr><td>BLE service</td><td><code>0000ae30-0000-1000-8000-00805f9b34fb</code></td></tr>
+        <tr><td>BLE write</td><td><code>0000ae01-0000-1000-8000-00805f9b34fb</code></td></tr>
+        <tr><td>Frame</td><td><code>51 78 &lt;cmd&gt; 00 &lt;len&gt; &lt;payload&gt; &lt;crc8&gt; FF</code></td></tr>
+        <tr><td>Windows port</td><td><code>C:\FunPrintBridge\spool\print_output.ps</code></td></tr>
+        <tr><td>Stack</td><td>Python 3.10+, Ghostscript 10.x, bleak, Pillow, PyMuPDF</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="install">
+    <h2>Install <small>Windows 10 / 11, ~3 minutes</small></h2>
+    <p class="sub">You need Python 3.10+, Ghostscript 10.x, the MX06 paired in Windows Bluetooth settings and the printer switched on.</p>
+<pre><code>git clone https://github.com/vladi500k/FunPrint.git C:\FunPrintBridge
+cd C:\FunPrintBridge
+python -m pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File .\install.ps1   # Administrator
+Start_FunPrint.bat</code></pre>
+    <p class="sub" style="margin-top:18px">Print from anything:</p>
+<pre><code>"Hello MX06" | Out-Printer -Name "FunPrint MX06"
+
+# or direct image print (no spooler)
+python bridge.py --image screenshot.png
+
+# endless strip test: 384 x 3000 dots (~37.5 cm of paper)
+python tests\test_print.py --continuous</code></pre>
+    <ul class="checks">
+      <li>install.ps1 creates the spool folder, registers the "FunPrint MX06" printer and checks Ghostscript / Python</li>
+      <li>fix.ps1 cleans stuck print jobs and restarts the spooler</li>
+      <li>docs/SETUP_WINDOWS.md - full step-by-step guide</li>
+    </ul>
+  </section>
+
+  <section id="photos">
+    <h2>Photos <small>what you get</small></h2>
+    <figure>
+      <img src="assets/img/print-sample.png" width="1200" height="860" loading="lazy"
+           alt="Real print output: 384x2000 test graphic printed 1:1 on 58 mm thermal paper">
+      <figcaption>Real output: 384x2000 test strip, 1:1 dots on 58 mm thermal paper.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/img/bridge-console.png" width="1200" height="397" loading="lazy"
+           alt="FunPrintBridge console log: spool file detected, Ghostscript conversion, MX06 found over Bluetooth, 1000 rows sent, print done">
+      <figcaption>The bridge console during a real IrfanView print (1000 rows, 1:1).</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/img/spec-card.png" width="1600" height="900" loading="lazy"
+           alt="FunPrint MX06 / FunPrint Mini specification card: 384 dots, BLE UUIDs, frame format, Windows port, driver, pipeline">
+      <figcaption>Protocol and pipeline summary card.</figcaption>
+    </figure>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ <small>FunPrint MX06 on Windows</small></h2>
+    <details open>
+      <summary>Does FunPrintBridge work with the FunPrint MX06 / FunPrint Mini?</summary>
+      <p>Yes - it is built and tested on the FunPrint MX06 (also sold as FunPrint Mini): 58 mm paper, 384 dots, BLE service <code>0000ae30-...</code>.</p>
+    </details>
+    <details>
+      <summary>Do I need the FunPrint phone app or a vendor driver?</summary>
+      <p>No. The bridge talks to the printer directly over Bluetooth LE and Windows sees a normal printer called "FunPrint MX06".</p>
+    </details>
+    <details>
+      <summary>Can I print photos and very long screenshots?</summary>
+      <p>Yes. The paper feed is continuous - the image height is not limited by pages. A 384x8000 graphic was verified (8000 rows, about 1 metre of paper).</p>
+    </details>
+    <details>
+      <summary>Which Windows versions are supported?</summary>
+      <p>Windows 10 and Windows 11 (x64) with PowerShell 5.1+. Python 3.10+ and Ghostscript 10.x are required.</p>
+    </details>
+    <details>
+      <summary>Does it print in colour?</summary>
+      <p>No - direct thermal printing is 1-bit black and white. Grey tones are converted with contrast enhancement and dithering.</p>
+    </details>
+    <details>
+      <summary>Is it free and can I use it commercially?</summary>
+      <p>Yes, MIT license - free for personal and commercial use.</p>
+    </details>
+    <details>
+      <summary>Are other 58 mm "cat printer" clones supported?</summary>
+      <p>Printers that expose service <code>0000ae30-...</code> and the same <code>0x51 0x78</code> protocol will probably work. Test with <code>python tests\test_print.py --connect-only</code>.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>FunPrintBridge</strong> - MIT license · <a href="https://github.com/vladi500k/FunPrint">GitHub repository</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/README.md">README</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/docs/SETUP_WINDOWS.md">Setup guide</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/docs/PROTOCOL.md">Protocol</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/docs/TEST_REPORT.md">Test report</a></p>
+    <p>Language: <a href="./" hreflang="en">English</a> · <a href="bg/" hreflang="bg" lang="bg">Български</a></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Does FunPrintBridge work with the FunPrint MX06 / FunPrint Mini?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes - it is built and tested on the FunPrint MX06 (also sold as FunPrint Mini): 58 mm paper, 384 dots, BLE service 0000ae30."}},
+    {"@type": "Question", "name": "Do I need the FunPrint phone app or a vendor driver?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The bridge talks to the printer directly over Bluetooth LE and Windows sees a normal printer called FunPrint MX06."}},
+    {"@type": "Question", "name": "Can I print photos and very long screenshots?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The paper feed is continuous - the image height is not limited by pages. A 384x8000 graphic was verified (8000 rows, about 1 metre of paper)."}},
+    {"@type": "Question", "name": "Which Windows versions are supported?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Windows 10 and Windows 11 (x64) with PowerShell 5.1+. Python 3.10+ and Ghostscript 10.x are required."}},
+    {"@type": "Question", "name": "Is it free and can I use it commercially?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes, MIT license - free for personal and commercial use."}}
+  ]
+}
+</script>
+</body>
+</html>

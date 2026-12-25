@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vladi500k.github.io/FunPrint/sitemap.xml

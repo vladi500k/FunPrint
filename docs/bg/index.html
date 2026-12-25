@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunPrintBridge - печат от всяка Windows програма към FunPrint MX06 / FunPrint Mini (58 mm BLE термопринтер)</title>
+<meta name="description" content="Безплатен open-source Windows мост за FunPrint MX06 / FunPrint Mini 58 mm Bluetooth LE термопринтер: печат от Word, Notepad, IrfanView или браузър, безкрайна хартия, 384 точки, без мобилно приложение.">
+<meta name="keywords" content="FunPrint MX06, FunPrint Mini, MX06 принтер, cat printer, 58mm термопринтер, Bluetooth термопринтер, термопринтер Windows драйвер, печат от Windows на термопринтер, 384 точки, безкрайна термо хартия, IrfanView печат, Bluetooth мост принтер">
+<meta name="author" content="vladi500k">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vladi500k.github.io/FunPrint/bg/">
+<link rel="alternate" hreflang="en" href="https://vladi500k.github.io/FunPrint/">
+<link rel="alternate" hreflang="bg" href="https://vladi500k.github.io/FunPrint/bg/">
+<link rel="alternate" hreflang="x-default" href="https://vladi500k.github.io/FunPrint/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FunPrintBridge">
+<meta property="og:title" content="FunPrintBridge - печат от всяка Windows програма към FunPrint MX06 / FunPrint Mini">
+<meta property="og:description" content="Windows мост за FunPrint MX06 / FunPrint Mini 58 mm BLE термопринтер - безкрайна хартия, 384 точки, без мобилно приложение, MIT лиценз.">
+<meta property="og:url" content="https://vladi500k.github.io/FunPrint/bg/">
+<meta property="og:image" content="https://vladi500k.github.io/FunPrint/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FunPrintBridge - FunPrint MX06 / FunPrint Mini мост за Windows">
+<meta name="twitter:description" content="Печат от всяка Windows програма към 58 mm BLE термопринтер. Безкрайна хартия, 384 точки, MIT.">
+<meta name="twitter:image" content="https://vladi500k.github.io/FunPrint/assets/img/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FunPrintBridge",
+  "alternateName": ["FunPrint MX06 Windows мост", "FunPrint Mini Windows драйвер"],
+  "description": "Печат от всяка Windows програма към FunPrint MX06 / FunPrint Mini 58 mm Bluetooth LE термопринтер. PostScript файл към PDF към 384-точков bitmap към BLE, с безкрайна хартия.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.3",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "inLanguage": ["bg", "en"],
+  "url": "https://vladi500k.github.io/FunPrint/bg/",
+  "codeRepository": "https://github.com/vladi500k/FunPrint",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">FunPrint<span>Bridge</span></a>
+    <nav>
+      <a href="#how">Как работи</a>
+      <a href="#install">Инсталация</a>
+      <a class="hide-sm" href="#faq">Въпроси</a>
+      <a href="https://github.com/vladi500k/FunPrint" rel="noopener">GitHub</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border-top:0">
+    <h1>Печат от <em>всяка Windows програма</em> към FunPrint MX06 / FunPrint Mini</h1>
+    <p class="lead">Безплатен open-source Windows мост за 58 mm Bluetooth LE термопринтера
+      (FunPrint MX06, FunPrint Mini, клас "cat printer"). Печатайте от Word, Notepad, IrfanView,
+      браузър или PowerShell - безкрайна хартия, 384 точки, без мобилно приложение и без фирмен драйвер.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/vladi500k/FunPrint">Виж в GitHub</a>
+      <a class="btn" href="#install">Инсталация в 3 стъпки</a>
+      <a class="btn" href="../" hreflang="en" lang="en">Read in English</a>
+    </div>
+    <div class="chips">
+      <span class="chip">384 точки / 203 dpi</span>
+      <span class="chip">безкрайна хартия</span>
+      <span class="chip">Bluetooth LE</span>
+      <span class="chip">IrfanView 1:1</span>
+      <span class="chip">MIT лиценз</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Характеристики <small>какво прави мостът</small></h2>
+    <div class="grid">
+      <div class="card"><h3>Всяка Windows програма</h3><p>Word, Notepad, IrfanView, Chrome, PowerShell - всичко, което може да печата към "FunPrint MX06".</p></div>
+      <div class="card"><h3>Bluetooth LE</h3><p>Service 0000ae30, write 0000ae01, notify 0000ae02. Cat-printer кадри 0x51 0x78 с CRC8.</p></div>
+      <div class="card"><h3>Безкрайна хартия</h3><p>Редовете се стриймват с A2 пакети; височината е неограничена. Тествани 8000 реда (~1 m).</p></div>
+      <div class="card"><h3>1:1 детайл</h3><p>Страници с едно изображение (IrfanView, снимки) се печатат в оригинална резолюция - без размиване.</p></div>
+      <div class="card"><h3>Авто завъртане и изрязване</h3><p>Landscape снимките се завъртат на 90°, белите полета се изрязват, съотношението се пази.</p></div>
+      <div class="card"><h3>Скриптове и тестове</h3><p>install.ps1, fix.ps1, Start_FunPrint.bat, тестове за сканиране, връзка, печат и рендер.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Как работи <small>Windows печат -> BLE пакети</small></h2>
+    <figure>
+      <img src="../assets/img/architecture.png" width="1600" height="900" loading="lazy"
+           alt="Архитектура на FunPrintBridge: Windows програма, Microsoft PS Class Driver, bridge.py, Ghostscript, PyMuPDF, Pillow, BLE GATT, FunPrint MX06 принтер">
+      <figcaption>Мостът регистрира виртуален PostScript принтер, превръща всяка задача в 384-точков bitmap и го изпраща по Bluetooth LE.</figcaption>
+    </figure>
+    <table>
+      <tbody>
+        <tr><td>Принтер</td><td>FunPrint MX06 / FunPrint Mini, 58 mm директен термопечат</td></tr>
+        <tr><td>Ширина на печат</td><td>384 точки / 48 mm / 203 dpi, 1-bit</td></tr>
+        <tr><td>BLE service</td><td><code>0000ae30-0000-1000-8000-00805f9b34fb</code></td></tr>
+        <tr><td>BLE write</td><td><code>0000ae01-0000-1000-8000-00805f9b34fb</code></td></tr>
+        <tr><td>Кадър</td><td><code>51 78 &lt;cmd&gt; 00 &lt;len&gt; &lt;payload&gt; &lt;crc8&gt; FF</code></td></tr>
+        <tr><td>Windows порт</td><td><code>C:\FunPrintBridge\spool\print_output.ps</code></td></tr>
+        <tr><td>Стек</td><td>Python 3.10+, Ghostscript 10.x, bleak, Pillow, PyMuPDF</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="install">
+    <h2>Инсталация <small>Windows 10 / 11, ~3 минути</small></h2>
+    <p class="sub">Нужни са Python 3.10+, Ghostscript 10.x, MX06 сдвоен в Windows Bluetooth настройките и включен принтер.</p>
+<pre><code>git clone https://github.com/vladi500k/FunPrint.git C:\FunPrintBridge
+cd C:\FunPrintBridge
+python -m pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File .\install.ps1   # Administrator
+Start_FunPrint.bat</code></pre>
+    <p class="sub" style="margin-top:18px">Печат от всяка програма:</p>
+<pre><code>"Hello MX06" | Out-Printer -Name "FunPrint MX06"
+
+# директен печат на изображение (без spooler)
+python bridge.py --image screenshot.png
+
+# безкраен тестов strip: 384 x 3000 точки (~37.5 cm хартия)
+python tests\test_print.py --continuous</code></pre>
+    <ul class="checks">
+      <li>install.ps1 създава spool папката, регистрира принтер "FunPrint MX06" и проверява Ghostscript / Python</li>
+      <li>fix.ps1 чисти заседнали print jobs и рестартира Spooler услугата</li>
+      <li>docs/SETUP_WINDOWS.md - подробно ръководство стъпка по стъпка</li>
+    </ul>
+  </section>
+
+  <section id="photos">
+    <h2>Снимки <small>какво получавате</small></h2>
+    <figure>
+      <img src="../assets/img/print-sample.png" width="1200" height="860" loading="lazy"
+           alt="Реален печат: тестова графика 384x2000, отпечатана 1:1 на 58 mm термо хартия">
+      <figcaption>Реален резултат: тестов strip 384x2000, 1:1 точки върху 58 mm термо хартия.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/bridge-console.png" width="1200" height="397" loading="lazy"
+           alt="Конзола на FunPrintBridge: засечен spool файл, конвертиране с Ghostscript, открит MX06 по Bluetooth, изпратени 1000 реда, готово">
+      <figcaption>Конзолата на bridge-а при реален печат от IrfanView (1000 реда, 1:1).</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/spec-card.png" width="1600" height="900" loading="lazy"
+           alt="Спецификационна карта FunPrint MX06 / FunPrint Mini: 384 точки, BLE UUID, формат на кадъра, Windows порт, драйвер, пайплайн">
+      <figcaption>Карта с протокола и пайплайна.</figcaption>
+    </figure>
+  </section>
+
+  <section id="faq">
+    <h2>Въпроси и отговори <small>FunPrint MX06 на Windows</small></h2>
+    <details open>
+      <summary>Работи ли FunPrintBridge с FunPrint MX06 / FunPrint Mini?</summary>
+      <p>Да - разработен и тестван е на FunPrint MX06 (продаван и като FunPrint Mini): 58 mm хартия, 384 точки, BLE service <code>0000ae30-...</code>.</p>
+    </details>
+    <details>
+      <summary>Трябва ли ми приложението FunPrint на телефона или фирмен драйвер?</summary>
+      <p>Не. Мостът говори директно с принтера по Bluetooth LE, а Windows вижда нормален принтер "FunPrint MX06".</p>
+    </details>
+    <details>
+      <summary>Може ли снимки и много дълги screenshot-и?</summary>
+      <p>Да. Подаването на хартия е непрекъснато - височината не е ограничена от страници. Проверена е графика 384x8000 (8000 реда, около 1 метър хартия).</p>
+    </details>
+    <details>
+      <summary>Кои Windows версии се поддържат?</summary>
+      <p>Windows 10 и Windows 11 (x64) с PowerShell 5.1+. Нужни са Python 3.10+ и Ghostscript 10.x.</p>
+    </details>
+    <details>
+      <summary>Печата ли цветно?</summary>
+      <p>Не - директният термопечат е 1-bit черно/бяло. Сивите тонове се обработват с контраст и дизеринг.</p>
+    </details>
+    <details>
+      <summary>Безплатно ли е и може ли за фирми?</summary>
+      <p>Да, MIT лиценз - свободно за лична и комерсиална употреба.</p>
+    </details>
+    <details>
+      <summary>Други 58 mm "cat printer" клонинги?</summary>
+      <p>Принтери със service <code>0000ae30-...</code> и същия протокол <code>0x51 0x78</code> вероятно ще работят. Тествайте с <code>python tests\test_print.py --connect-only</code>.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>FunPrintBridge</strong> - MIT лиценз · <a href="https://github.com/vladi500k/FunPrint">GitHub хранилище</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/README.md">README</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/docs/SETUP_WINDOWS.md">Инсталация</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/docs/PROTOCOL.md">Протокол</a> ·
+      <a href="https://github.com/vladi500k/FunPrint/blob/main/docs/TEST_REPORT.md">Тестове</a></p>
+    <p>Език: <a href="../" hreflang="en" lang="en">English</a> · <a href="./" hreflang="bg">Български</a></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "bg",
+  "mainEntity": [
+    {"@type": "Question", "name": "Работи ли FunPrintBridge с FunPrint MX06 / FunPrint Mini?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Да - разработен и тестван е на FunPrint MX06 (продаван и като FunPrint Mini): 58 mm хартия, 384 точки, BLE service 0000ae30."}},
+    {"@type": "Question", "name": "Трябва ли ми приложението FunPrint на телефона или фирмен драйвер?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Не. Мостът говори директно с принтера по Bluetooth LE, а Windows вижда нормален принтер FunPrint MX06."}},
+    {"@type": "Question", "name": "Може ли снимки и много дълги screenshot-и?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Да. Подаването на хартия е непрекъснато - височината не е ограничена от страници. Проверена е графика 384x8000 (8000 реда, около 1 метър хартия)."}},
+    {"@type": "Question", "name": "Кои Windows версии се поддържат?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Windows 10 и Windows 11 (x64) с PowerShell 5.1+. Нужни са Python 3.10+ и Ghostscript 10.x."}},
+    {"@type": "Question", "name": "Безплатно ли е и може ли за фирми?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Да, MIT лиценз - свободно за лична и комерсиална употреба."}}
+  ]
+}
+</script>
+</body>
+</html>

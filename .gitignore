@@ -24,3 +24,11 @@ desktop.ini
 # Secrets
 *.env
 *.key
+
+# Local notes
+url.txt
+
+
+# Logs anywhere
+*.log
+*.err

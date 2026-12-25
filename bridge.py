@@ -17,6 +17,8 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
+__version__ = "1.3.0"
+
 SPOOL_DIR = r"C:\FunPrintBridge\spool"
 PS_PORT_FILE = os.path.join(SPOOL_DIR, "print_output.ps")
 LOCK_FILE = os.path.join(SPOOL_DIR, "active.lock")
@@ -337,6 +339,7 @@ async def main_loop():
 def run_cli():
     """Direct image printing: python bridge.py --image file.png [--continuous]"""
     ap = argparse.ArgumentParser(description="FunPrintBridge - MX06 thermal bridge")
+    ap.add_argument("--version", action="version", version=f"FunPrintBridge {__version__}")
     ap.add_argument("--image", help="print this image file directly (any height, no Windows spooling)")
     args = ap.parse_args()
     if not args.image:

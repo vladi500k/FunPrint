@@ -1,6 +1,12 @@
 @echo off
 title FunPrint Mini (MX06)
-cd /d "C:\FunPrintBridge"
-"C:\Users\Hristo\AppData\Local\Programs\Python\Python312\python.exe" "C:\FunPrintBridge\bridge.py"
+chcp 65001 >nul
+cd /d "%~dp0"
+
+where py >nul 2>&1
+if %errorlevel%==0 (set "PYRUN=py -3") else (set "PYRUN=python")
+
+%PYRUN% -u "%~dp0bridge.py"
 echo.
-pause
+echo Bridge stopped. Press any key to close this window.
+pause >nul

@@ -1,113 +1,226 @@
-# FunPrintBridge - MX06 / FunPrint Mini за Windows
+<div align="center">
 
-**Печатай от всяка Windows програма на Bluetooth термопринтер FunPrint MX06 (FunPrint Mini, 58mm, 384 dots).**
+<img src="photos/og-image.png" alt="FunPrintBridge - print from any Windows app to FunPrint MX06 / FunPrint Mini 58 mm BLE thermal printer" width="100%">
 
-`FunPrintBridge` е локален мост: Windows печата към PostScript "принтер" (порт = файл),
-а `bridge.py` превръща файла в изображения и ги изпраща по BLE (Bluetooth LE) към MX06.
-Резултат: **Print от Word, Notepad, браузър, IrfanView... -> термо хартия** - без мобилно приложение.
+# FunPrintBridge
 
-## Характеристики / Features
-- 🖨️ Печат от **всяка** Windows програма (Microsoft PS Class Driver -> файл)
-- 📶 **Bluetooth LE** връзка директно към MX06 (Service `0000ae30-...`)
-- 📏 Ширина 384 dots (48mm печат върху 58mm хартия)
-- ♾️ **Непрекъснат (безкрайно дълъг) печат** - произволна височина на изображението
-- 🔄 Автоматично завъртане за landscape изображения
-- 🧹 Автоматично изрязване на празните полета (crop)
-- 🖼️ **IrfanView / снимки**: страница с едно изображение се печата в оригинална
-  резолюция (1:1 dots, без ресемплиране) - "Best fit" на A4 не размива дълга графика
-- 🧪 Тестове за сканиране, свързване и печат (`tests/`)
-- 🪟 Готов инсталатор за нова Windows машина (`install.ps1`)
+**Print from any Windows app to a FunPrint MX06 / FunPrint Mini 58 mm Bluetooth LE thermal printer.**
 
-## Спецификации / Specifications
-| Параметър | Стойност |
+[English](#english) · [Български](#български) · [Live page](https://vladi500k.github.io/FunPrint/) · [Setup](docs/SETUP_WINDOWS.md) · [Protocol](docs/PROTOCOL.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Test report](docs/TEST_REPORT.md)
+
+[![Live page](https://img.shields.io/badge/page-vladi500k.github.io%2FFunPrint-58a6ff)](https://vladi500k.github.io/FunPrint/)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)
+![BLE](https://img.shields.io/badge/BLE-GATT%2051%2078%20frames-orange)
+
+</div>
+
+---
+
+<a id="english"></a>
+
+## English
+
+**FunPrintBridge** turns a pocket **FunPrint MX06** (also sold as **FunPrint Mini**, a "cat printer" class 58 mm BLE thermal printer) into a normal Windows printer. Every Windows program can print to it - Word, Notepad, IrfanView, a browser, PowerShell - with **no phone app, no vendor driver and no page limit** (endless thermal paper).
+
+### How it works
+
+![FunPrintBridge architecture - Windows app, PS Class Driver, bridge.py, Ghostscript, PyMuPDF, Pillow, BLE GATT, MX06](photos/architecture.png)
+
+1. Windows prints to the virtual printer **FunPrint MX06** (Microsoft PS Class Driver) whose port is a file: `C:\FunPrintBridge\spool\print_output.ps`.
+2. `bridge.py` watches that file, waits until the write is finished and converts PostScript -> PDF with **Ghostscript**.
+3. **PyMuPDF** renders each page (a single-bitmap page, e.g. from IrfanView, is read at its native resolution - 1:1).
+4. **Pillow** crops, boosts contrast and packs the image into 384-dot 1-bit rows.
+5. Rows are streamed to the printer over **Bluetooth LE** (`0x51 0x78` cat-printer frames, CRC8), so the paper feeds continuously for any height.
+
+### Features
+
+| | Feature |
 |---|---|
-| Принтер | FunPrint MX06 ("FunPrint Mini") |
-| Тип | Портативен BLE термопринтер, 58 mm |
-| Ширина на печат | 48 mm / 384 dots / 203 dpi |
-| Интерфейс | BLE GATT: service `0000ae30-0000-1000-8000-00805f9b34fb` |
-| Windows порт | `C:\FunPrintBridge\spool\print_output.ps` (файл) |
-| Драйвер | Microsoft PS Class Driver |
-| Верига | Windows -> PS файл -> Ghostscript (PDF) -> PyMuPDF (PNG) -> Pillow (1-bit) -> BLE |
+| 🖨️ | Print from **any** Windows app (print-to-file PostScript driver) |
+| 📶 | Bluetooth LE GATT: service `0000ae30-...`, write `0000ae01-...`, notify `0000ae02-...` |
+| 📏 | 384 dots / 48 mm printable, 203 dpi, 1-bit bitmap (48 bytes per row) |
+| ♾️ | **Endless paper** - arbitrary image height, rows streamed with `A2` packets (8000 rows ~ 1 m tested) |
+| 🖼️ | **1:1 native bitmaps** - IrfanView "Best fit on A4" of a 384x8000 graphic still prints 8000 rows |
+| 🔄 | Auto-rotate for real landscape photos, auto-crop of white margins |
+| 🧪 | Tests for scan / connect / print / render - `tests/test_render.py` needs no printer |
+| 🪟 | One-click installer (`install.ps1`), spooler repair (`fix.ps1`), CLI (`bridge.py --image`) |
+| 📄 | Bilingual docs: setup, protocol, specifications, troubleshooting, test report |
 
-Пълни спецификации: [`docs/SPECIFICATIONS.md`](docs/SPECIFICATIONS.md)
-Протокол: [`docs/PROTOCOL.md`](docs/PROTOCOL.md) · Настройка: [`docs/SETUP_WINDOWS.md`](docs/SETUP_WINDOWS.md) · Проблеми: [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)
+### Install (Windows 10/11)
 
-## Бърз старт (Quick start)
+Requirements: Python 3.10+, [Ghostscript 10.x](https://ghostscript.com/releases/gsdnld.html), the MX06 paired in *Settings -> Bluetooth & devices*, printer switched on (press its button to wake it).
+
 ```powershell
-# 1. Инсталация
-git clone https://github.com/<USER>/FunPrintBridge.git C:\FunPrintBridge
+git clone https://github.com/vladi500k/FunPrint.git C:\FunPrintBridge
 cd C:\FunPrintBridge
 python -m pip install -r requirements.txt
-
-# 2. Регистриране на принтера (Administrator PowerShell)
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-
-# 3. Стартиране на моста
+powershell -ExecutionPolicy Bypass -File .\install.ps1   # run as Administrator
 Start_FunPrint.bat
+```
 
-# 4. Печат от Windows
+Then print from anywhere:
+
+```powershell
 "Hello MX06" | Out-Printer -Name "FunPrint MX06"
 ```
 
-## Непрекъснат печат (Endless / continuous printing)
-- Всяко изображение се мащабира до **384 px ширина**; височината е неограничена.
-  Редовете се стриймват като `A2` BLE пакети - хартията се подава непрекъснато.
-- Многостраничен документ + `FPB_CONTINUOUS=1` -> страниците се слепват в един
-  дълъг strip и се печатат без прекъсване.
-- Директно печатане на дълго изображение (без Windows печат):
-  ```powershell
-  python bridge.py --image screenshot.png
-  python tests\test_print.py --continuous   # 384x3000 тестов strip
-  ```
+...or **Ctrl+P -> FunPrint MX06** in Word, IrfanView, your browser, etc.
 
-## Тестове / Tests
-Реални резултати (2026-12-25): виж [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)
-- BLE откриване на MX06 (RSSI -49 dBm) + GATT връзка - OK
-- Кратък печат: 240 реда - OK
-- Непрекъснат печат: **3000 реда ≈ 37.5 cm** термо хартия без прекъсване - OK
-- Печат от IrfanView (A4 Best fit) на графика 384x8000 -> **8000 реда, 1:1** (T8)
-- E2E печат от IrfanView (A4 Best fit, 384x1000 -> 1000 реда) до термо хартия - OK (T9)
+Full step-by-step guide: [`docs/SETUP_WINDOWS.md`](docs/SETUP_WINDOWS.md).
 
-Проби без хартия (IrfanView настройки -> брой редове за печат):
+### Usage
+
 ```powershell
-python scripts\irfanview_probe.py
-python scripts\probe_preview.py iv_tests\x8k_opt1.pdf iv_tests\preview_x8k_opt1.png
+# Print any image directly (no Windows spooling)
+python bridge.py --image screenshot.png
+
+# Long / endless strip test (384 x 3000 dots, ~37.5 cm of paper)
+python tests\test_print.py --continuous
 ```
 
-## Снимки / Photos
-![Spec card](photos/spec-card.png)
-![Test pattern](photos/test-pattern.png)
+- Multi-page documents: every page is sent one after another; with `FPB_CONTINUOUS=1` the pages are stitched into one long strip and printed without page breaks.
+- IrfanView / photos: keep IrfanView at *Option = Best fit to page* (the default) - the bridge reads the embedded bitmap at native resolution, so nothing is blurred.
+- Windows spooler problems: `powershell -ExecutionPolicy Bypass -File .\fix.ps1`.
 
-> Реални снимки: добавете в `photos/` (виж [`photos/README.md`](photos/README.md)).
-> Препоръчителни имена: `printer-front.jpg`, `printer-led.jpg`, `print-sample.jpg`,
-> `windows-printer-list.png`, `bridge-running.png`.
+### Tests
 
-## Референци / References
-- Протокол "cat printer" (0x51 0x78 кадри) - виж [`docs/PROTOCOL.md`](docs/PROTOCOL.md)
-- bleak - BLE за Python: https://github.com/hbldh/bleak
-- Ghostscript: https://ghostscript.com/releases/gsdnld.html
-- PyMuPDF: https://pymupdf.readthedocs.io/
-- Pillow: https://pillow.readthedocs.io/
+Real results: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)
 
-## Структура
+| Test | Result |
+|---|---|
+| BLE scan + GATT connect (MX06, RSSI -49 dBm) | OK |
+| Short print (240 rows) | OK |
+| Continuous print (3000 rows, ~37.5 cm) | OK |
+| Windows 11 E2E: `Out-Printer` -> spool -> bridge -> BLE -> paper | OK |
+| IrfanView E2E: 384x1000 graphic at "Best fit on A4" -> 1000 rows 1:1 | OK |
+| 384x8000 graphic -> 8000 rows (offline render test) | OK |
+
+### FAQ
+
+**Does it work with the FunPrint MX06 / FunPrint Mini?** Yes - that is the tested device (58 mm, 384 dots, service `0000ae30-...`).
+**Do I need the FunPrint phone app?** No. The bridge talks to the printer directly over Bluetooth LE.
+**Can I print photos or very long screenshots?** Yes. The paper feed is continuous - height is not limited by pages.
+**Does it print colours?** No - direct thermal is 1-bit black/white; greys are converted with contrast + dithering.
+**Which Windows versions?** Windows 10 and 11 (x64), PowerShell 5.1+.
+**Is it free?** MIT license - free for personal and commercial use.
+**Another 58 mm "cat printer" clone?** If it exposes service `0000ae30-...` and the same `0x51 0x78` protocol it will probably work; test with `python tests\test_print.py --connect-only`.
+
+### Photos
+
+![Spec card: FunPrint MX06 / FunPrint Mini protocol and pipeline](photos/spec-card.png)
+![Real print output of a 384x2000 graphic on 58 mm thermal paper](photos/print-sample.png)
+![FunPrintBridge console log during an IrfanView print](photos/bridge-console.png)
+
+Real photos of the printer (`printer-front.jpg`, `printer-led.jpg`, `print-sample.jpg`, `windows-printer-list.png`) are welcome - see [`photos/README.md`](photos/README.md).
+
+### License
+
+MIT - see [LICENSE](LICENSE).
+
+---
+
+<a id="български"></a>
+
+## Български
+
+[↑ English](#english)
+
+**FunPrintBridge** прави джобния **FunPrint MX06** (продаван и като **FunPrint Mini** - 58 mm Bluetooth LE термопринтер от класа на "cat printer") обикновен Windows принтер. Печатайте към него от **всяка програма** - Word, Notepad, IrfanView, браузър, PowerShell - **без мобилно приложение, без фирмен драйвер и без ограничение на дължината** (безкрайна термо хартия).
+
+### Как работи
+
+![Архитектура на FunPrintBridge - Windows програма, PS Class Driver, bridge.py, Ghostscript, PyMuPDF, Pillow, BLE GATT, MX06](photos/architecture.png)
+
+1. Windows печата към виртуалния принтер **FunPrint MX06** (Microsoft PS Class Driver), чийто порт е файл: `C:\FunPrintBridge\spool\print_output.ps`.
+2. `bridge.py` наблюдава файла, изчаква записът да приключи и конвертира PostScript -> PDF с **Ghostscript**.
+3. **PyMuPDF** растеризира страниците (страница с едно изображение, напр. от IrfanView, се взема в оригиналната ѝ резолюция - 1:1).
+4. **Pillow** изрязва полетата, усилва контраста и пакетира изображението в редове по 384 точки (1-bit).
+5. Редовете се изпращат по **Bluetooth LE** (кадри `0x51 0x78` + CRC8), затова хартията се подава непрекъснато на произволна дължина.
+
+### Характеристики
+
+| | Характеристика |
+|---|---|
+| 🖨️ | Печат от **всяка** Windows програма (PostScript драйвер с порт-файл) |
+| 📶 | Bluetooth LE GATT: service `0000ae30-...`, write `0000ae01-...`, notify `0000ae02-...` |
+| 📏 | 384 точки / 48 mm печат, 203 dpi, 1-bit bitmap (48 байта на ред) |
+| ♾️ | **Безкрайна хартия** - произволна височина, редовете се стриймват с `A2` пакети (тествано 8000 реда ~ 1 m) |
+| 🖼️ | **1:1 без ресемплиране** - графика 384x8000, отпечатана от IrfanView на A4 "Best fit", дава 8000 реда |
+| 🔄 | Автоматично завъртане на landscape снимки и автоматично изрязване на белите полета |
+| 🧪 | Тестове за сканиране / свързване / печат / рендер - `tests\test_render.py` не иска принтер |
+| 🪟 | Инсталатор с една команда (`install.ps1`), ремонт на опашката (`fix.ps1`), CLI (`bridge.py --image`) |
+| 📄 | Документация на два езика: настройка, протокол, спецификации, проблеми, тестове |
+
+### Инсталация (Windows 10/11)
+
+Изисквания: Python 3.10+, [Ghostscript 10.x](https://ghostscript.com/releases/gsdnld.html), MX06 сдвоен в *Settings -> Bluetooth & devices*, принтерът включен (натисни бутона му, за да излезе от sleep).
+
+```powershell
+git clone https://github.com/vladi500k/FunPrint.git C:\FunPrintBridge
+cd C:\FunPrintBridge
+python -m pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File .\install.ps1   # като Administrator
+Start_FunPrint.bat
 ```
-FunPrintBridge/
-├── bridge.py            # основен мост (Windows PS -> PDF -> BLE)
-├── watcher.pyw          # watch spool файла
-├── Start_FunPrint.bat   # стартер
-├── fix.ps1              # диагностика/ремонт на опашката
-├── install.ps1          # инсталация на принтера
-├── printer_profile.json # профил на принтера (за reuse)
-├── docs/                # спецификации, протокол, setup, troubleshooting
-├── photos/              # снимки (за GitHub дискавъри)
-└── tests/               # scan/connect/print тестове
+
+Печат от всяка програма:
+
+```powershell
+"Hello MX06" | Out-Printer -Name "FunPrint MX06"
 ```
 
-## Лиценз
+...или **Ctrl+P -> FunPrint MX06** в Word, IrfanView, браузъра и т.н.
+
+Подробно ръководство стъпка по стъпка: [`docs/SETUP_WINDOWS.md`](docs/SETUP_WINDOWS.md).
+
+### Употреба
+
+```powershell
+# Директен печат на изображение (без Windows spooler)
+python bridge.py --image screenshot.png
+
+# Дълъг / безкраен тестов strip (384 x 3000 точки, ~37.5 cm хартия)
+python tests\test_print.py --continuous
+```
+
+- Многостранични документи: страниците се изпращат една след друга; с `FPB_CONTINUOUS=1` се слепват в един дълъг strip и се печатат без прекъсване.
+- IrfanView / снимки: оставете *Option = Best fit to page* (по подразбиране) - bridge-ът взима вграденото изображение в оригинална резолюция, нищо не се размива.
+- Проблеми с Windows опашката: `powershell -ExecutionPolicy Bypass -File .\fix.ps1`.
+
+### Тестове
+
+Реални резултати: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)
+
+| Тест | Резултат |
+|---|---|
+| BLE сканиране + GATT връзка (MX06, RSSI -49 dBm) | OK |
+| Кратък печат (240 реда) | OK |
+| Непрекъснат печат (3000 реда, ~37.5 cm) | OK |
+| Windows 11 E2E: `Out-Printer` -> spool -> bridge -> BLE -> хартия | OK |
+| IrfanView E2E: графика 384x1000 на A4 "Best fit" -> 1000 реда 1:1 | OK |
+| Графика 384x8000 -> 8000 реда (офлайн render тест) | OK |
+
+### Въпроси и отговори
+
+**Работи ли с FunPrint MX06 / FunPrint Mini?** Да - това е тестваното устройство (58 mm, 384 точки, service `0000ae30-...`).
+**Трябва ли ми приложението FunPrint на телефона?** Не. Bridge-ът говори директно с принтера по Bluetooth LE.
+**Може ли снимки или много дълги screenshot-и?** Да. Подаването на хартия е непрекъснато - височината не е ограничена от страници.
+**Печата ли цветно?** Не - директният термопечат е 1-bit черно/бяло; сивите се обработват с контраст и дизеринг.
+**Кои Windows версии?** Windows 10 и 11 (x64), PowerShell 5.1+.
+**Безплатно ли е?** MIT лиценз - свободно за лична и комерсиална употреба.
+**Друг 58 mm "cat printer" клонинг?** Ако има service `0000ae30-...` и същия протокол `0x51 0x78`, вероятно ще работи; провери с `python tests\test_print.py --connect-only`.
+
+### Снимки
+
+![Спецификационна карта: FunPrint MX06 / FunPrint Mini - протокол и пайплайн](photos/spec-card.png)
+![Реален печат на графика 384x2000 върху 58 mm термо хартия](photos/print-sample.png)
+![Конзола на FunPrintBridge по време на печат от IrfanView](photos/bridge-console.png)
+
+Реални снимки на принтера (`printer-front.jpg`, `printer-led.jpg`, `print-sample.jpg`, `windows-printer-list.png`) са добре дошли - виж [`photos/README.md`](photos/README.md).
+
+### Лиценз
+
 MIT - виж [LICENSE](LICENSE).
 
-## English summary
-Windows printing bridge for the FunPrint MX06 ("FunPrint Mini") BLE thermal printer:
-Windows print jobs go to a PostScript file port, `bridge.py` converts PS -> PDF (Ghostscript)
--> raster images (PyMuPDF) -> 1-bit bitmap rows (Pillow, 384 dots) and streams them over BLE.
-Supports continuous printing of arbitrarily long strips and multi-page stitching.

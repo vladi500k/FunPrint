@@ -1,0 +1,116 @@
+:root {
+  --bg: #0d1320;
+  --bg2: #111a28;
+  --panel: #141c2b;
+  --stroke: #26334a;
+  --text: #e6edf3;
+  --muted: #9aa7b8;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --yellow: #e3b341;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+header.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(13, 19, 32, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--stroke);
+}
+
+header.top .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 62px;
+}
+
+.brand { font-weight: 700; letter-spacing: .2px; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+
+nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+nav a:hover { color: var(--text); }
+
+.hero { padding: 64px 0 34px; }
+.hero h1 { font-size: 46px; line-height: 1.1; margin: 0 0 14px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { font-size: 21px; color: var(--muted); max-width: 760px; margin: 0 0 26px; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  display: inline-block; padding: 11px 20px; border-radius: 10px;
+  text-decoration: none; font-weight: 600; border: 1px solid var(--stroke);
+  color: var(--text); background: var(--bg2);
+}
+.btn.primary { background: var(--accent); color: #06101f; border-color: var(--accent); }
+.btn:hover { filter: brightness(1.1); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+.chip {
+  font-size: 14px; padding: 6px 14px; border-radius: 999px;
+  background: #16202f; border: 1px solid var(--stroke); color: var(--muted);
+}
+
+section { padding: 46px 0; border-top: 1px solid var(--stroke); }
+section h2 { font-size: 30px; margin: 0 0 8px; }
+section h2 small { color: var(--muted); font-weight: 400; font-size: 17px; }
+section p.sub { color: var(--muted); margin: 0 0 22px; }
+
+figure { margin: 0 0 18px; }
+figure img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--stroke); display: block; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+.card {
+  background: var(--panel); border: 1px solid var(--stroke); border-radius: 14px;
+  padding: 18px 20px;
+}
+.card h3 { margin: 0 0 6px; font-size: 18px; color: var(--accent); }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+pre {
+  background: #0a1120; border: 1px solid var(--stroke); border-radius: 12px;
+  padding: 16px 18px; overflow: auto; font-size: 14.5px; line-height: 1.55;
+}
+code { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; }
+p code, li code, td code { background: #0a1120; padding: 2px 6px; border-radius: 6px; font-size: 14.5px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--stroke); }
+th { color: var(--accent); font-weight: 600; }
+td:first-child { color: var(--muted); white-space: nowrap; }
+
+ul.checks { list-style: none; padding: 0; margin: 0; }
+ul.checks li { padding: 6px 0 6px 30px; position: relative; color: var(--muted); }
+ul.checks li::before {
+  content: "✔"; position: absolute; left: 4px; top: 6px; color: var(--green);
+}
+
+details {
+  background: var(--panel); border: 1px solid var(--stroke); border-radius: 12px;
+  padding: 14px 18px; margin-bottom: 10px;
+}
+details summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin: 10px 0 0; }
+
+footer { padding: 34px 0 48px; border-top: 1px solid var(--stroke); color: var(--muted); font-size: 14.5px; }
+footer a { color: var(--accent); }
+
+@media (max-width: 680px) {
+  .hero h1 { font-size: 34px; }
+  .hero p.lead { font-size: 18px; }
+  nav a { margin-left: 12px; font-size: 14px; }
+  header.top nav .hide-sm { display: none; }
+}

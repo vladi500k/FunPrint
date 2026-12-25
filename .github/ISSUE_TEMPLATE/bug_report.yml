@@ -1,0 +1,55 @@
+name: Bug report
+description: Something does not work with FunPrintBridge
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in what you can - console output helps a lot.
+  - type: input
+    id: printer
+    attributes:
+      label: Printer model
+      placeholder: FunPrint MX06 / FunPrint Mini / other 58 mm BLE printer
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 23H2 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it fail?
+      options:
+        - Install (install.ps1)
+        - Printing from a Windows app (spool file appears / does not appear)
+        - bridge.py conversion (Ghostscript / PDF / render)
+        - Bluetooth LE connection (scan / connect / "Not connected")
+        - Print quality (too light / dots / scaled)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start Start_FunPrint.bat
+        2. Print "Hello" from Notepad to "FunPrint MX06"
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Console output / log
+      render: text
+      placeholder: Paste the output of the bridge window or tests\*.log
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
