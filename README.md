@@ -113,7 +113,28 @@ Real results: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)
 ![Real print output of a 384x2000 graphic on 58 mm thermal paper](photos/print-sample.png)
 ![FunPrintBridge console log during an IrfanView print](photos/bridge-console.png)
 
+The promo banner below is printed on the MX06 itself (384 dots, 485 rows) - QR code points to the live page:
+
+![Promo banner printed on the MX06: FunPrintBridge, print from any Windows app, QR code and URL](photos/promo-banner.png)
+
 Real photos of the printer (`printer-front.jpg`, `printer-led.jpg`, `print-sample.jpg`, `windows-printer-list.png`) are welcome - see [`photos/README.md`](photos/README.md).
+
+### Where to buy
+
+The bridge is built and tested on the **FunPrint MX06** (also sold as **FunPrint Mini**): 58 mm paper,
+384 dots, BLE service `0000ae30-...`. One listing that ships the printer together with 5 paper rolls:
+
+- **Flipkart (IN):** [Milestone MX06 58mm Receipt + Label Thermal Bluetooth Printer + 5pcs Roll](https://www.flipkart.com/milestone-mx06-58mm-receipt-label-thermal-bluetooth-printer-5pcs-roll/p/itm494d199c815c8) - seller *MilestonePrinters*, 203 dpi, 1000 mAh battery, auto cutter.
+
+<p>
+  <img src="photos/marketplace/mx06-shop-4.jpg" alt="FunPrint MX06 in the box: printer, 5 thermal paper rolls and a USB cable" width="360">
+  <img src="photos/marketplace/mx06-shop-1.jpg" alt="FunPrint MX06 paired with a phone over Bluetooth" width="360">
+</p>
+
+> The link is a third-party marketplace offer - price, stock and shipping vary, and the photos belong
+> to the seller (see [`photos/marketplace/README.md`](photos/marketplace/README.md)).
+> Any other 58 mm "cat printer" clone that exposes BLE service `0000ae30-...` and the `0x51 0x78`
+> protocol should work too - check with `python tests\test_print.py --connect-only`.
 
 ### License
 
@@ -218,7 +239,28 @@ python tests\test_print.py --continuous
 ![Реален печат на графика 384x2000 върху 58 mm термо хартия](photos/print-sample.png)
 ![Конзола на FunPrintBridge по време на печат от IrfanView](photos/bridge-console.png)
 
+Рекламният банер по-долу е отпечатан на самия MX06 (384 точки, 485 реда) - QR кодът води към страницата:
+
+![Рекламен банер, отпечатан на MX06: FunPrintBridge, печат от всяка Windows програма, QR код и адрес](photos/promo-banner-bg.png)
+
 Реални снимки на принтера (`printer-front.jpg`, `printer-led.jpg`, `print-sample.jpg`, `windows-printer-list.png`) са добре дошли - виж [`photos/README.md`](photos/README.md).
+
+### Откъде да се купи
+
+Мостът е разработен и тестван на **FunPrint MX06** (продаван и като **FunPrint Mini**): 58 mm хартия,
+384 точки, BLE service `0000ae30-...`. Една обява, която дава принтера заедно с 5 ролки хартия:
+
+- **Flipkart (Индия):** [Milestone MX06 58mm Receipt + Label Thermal Bluetooth Printer + 5pcs Roll](https://www.flipkart.com/milestone-mx06-58mm-receipt-label-thermal-bluetooth-printer-5pcs-roll/p/itm494d199c815c8) - продавач *MilestonePrinters*, 203 dpi, 1000 mAh батерия, автоматичен нож.
+
+<p>
+  <img src="photos/marketplace/mx06-shop-4.jpg" alt="FunPrint MX06 в кутията: принтер, 5 ролки термо хартия и USB кабел" width="360">
+  <img src="photos/marketplace/mx06-shop-1.jpg" alt="FunPrint MX06, свързан с телефон по Bluetooth" width="360">
+</p>
+
+> Линкът е обява на трета страна (маркетплейс) - цената, наличността и доставката се менят, а снимките
+> са собственост на продавача (виж [`photos/marketplace/README.md`](photos/marketplace/README.md)).
+> Всеки друг 58 mm "cat printer" клонинг с BLE service `0000ae30-...` и протокол `0x51 0x78`
+> би трябвало да работи - провери с `python tests\test_print.py --connect-only`.
 
 ### Лиценз
 

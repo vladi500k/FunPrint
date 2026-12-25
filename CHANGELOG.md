@@ -3,6 +3,18 @@
 All notable changes to FunPrintBridge are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## [1.4.0] - 2026-12-25
+
+### Added
+- "Where to buy" section (README EN/BG + GitHub Pages EN/BG): a Flipkart listing for the
+  FunPrint MX06 (printer + 5 paper rolls) with marketplace photos in `photos/marketplace/`
+  (source and rights note in `photos/marketplace/README.md`).
+- `scripts/make_promo_banner.py` - 384-dot promo banner with a QR code (segno) in English and
+  Bulgarian: `photos/promo-banner.png`, `photos/promo-banner-bg.png`; printed on the MX06 itself
+  (`python bridge.py --image photos\promo-banner.png`).
+- FAQ entry "Where can I buy the FunPrint MX06 / FunPrint Mini?" (visible + JSON-LD FAQPage).
+- `.shots` two-column photo grid in the site CSS.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added
@@ -54,6 +66,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 - Initial public release: Windows PostScript printer bridge for the FunPrint MX06 / FunPrint Mini
   (58 mm BLE thermal printer), protocol `0x51 0x78`, CRC8, 384 dots, docs and tests.
 
+[1.4.0]: https://github.com/vladi500k/FunPrint/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/vladi500k/FunPrint/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/vladi500k/FunPrint/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/vladi500k/FunPrint/compare/v1.0.0...v1.1.0

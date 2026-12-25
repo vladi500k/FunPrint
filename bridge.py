@@ -17,7 +17,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 
 SPOOL_DIR = r"C:\FunPrintBridge\spool"
 PS_PORT_FILE = os.path.join(SPOOL_DIR, "print_output.ps")
