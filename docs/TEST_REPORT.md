@@ -74,6 +74,61 @@ PRINT DONE
    никой не го създаваше -> bridge вече обновява `active.lock` (heartbeat)
    всяка итерация на main loop.
 
+### T8 - IrfanView печат на дълга графика (1:1 детайл)
+
+Проблем: IrfanView печата изображението като **една A4 страница** ("Best fit"),
+т.е. графика 384x8000 се смалява до 37 pt ширина в PDF. Ако bridge-ът просто
+растеризира страницата, 8000-те реда се събират в ~7000 и тънките линии
+(1-2 px) стават на точки.
+
+Инструменти (без хартия): `scripts/irfanview_probe.py`, `scripts/probe_preview.py`
+- `irfanview_probe.py` сменя временно `[Print]` в `i_view64.ini`, печата през
+  `i_view64.exe <img> /print=FunPrint MX06`, конвертира spool -> PDF и отчита
+  колко реда биха отишли към главата (връща INI обратно от backup).
+- `probe_preview.py` прави PNG превю по **реалния** пайплайн
+  (`bridge.render_page` + `bridge.prep_img`).
+
+Резултати от пробите (графика 384x2000 и 384x8000):
+
+| Проба (INI `[Print]`) | PDF изображение | редове (стар рендер) | редове (нов) |
+|---|---|---|---|
+| `Option=0` Original size | 384x2000 | 768 | **2000** |
+| `Option=1` Best fit | 384x2000 | 1999 | **2000** |
+| `Option=2` Stretch | 384x2000 | 565 | 565 (distorted - рендер) |
+| `Option=3` Custom | 384x2000 | 382 | 382 (distorted - рендер) |
+| `Option=0 + CheckOverflow=1`, 8K | 384x8000 | 6992 | **8000** |
+| `Option=1`, 8K | 384x8000 | 6992 | **8000** |
+
+Какво беше поправено в `bridge.py`:
+1. `native_page_image(page)` - ако страницата е само едно не-завъртяно
+   изображение (така печата IrfanView), то се взема **в оригинална резолюция**
+   (`pymupdf.Pixmap(doc, xref)`) - без ресемплиране, 1:1 dots. Завъртяни или
+   разтегнати placement-и (aspect mismatch > 2%) падат към рендера.
+2. `render_page(page)` за векторни/смесени страници: контентът се локализира с
+   2x probe рендер и ако е по-тесен от главата, страницата се рендерира
+   (clipped) с точното zoom `PRINTER_WIDTH / content_width_pt`
+   (таван `MAX_RENDER_ZOOM = 16`).
+3. `prep_img` - точно content bbox (без изкуствени полета), което пази
+   съотношението на тесния контент.
+4. Ghostscript вече не получава `-dDownsampleColorImages` /
+   `-dColorImageResolution=200` - вграденото изображение остава 384x8000.
+
+Проверка: превюто `iv_tests\preview_x8k_opt1.png` (384x8000, локален артефакт -
+`iv_tests/` е в .gitignore) съвпада ред-в-ред с `tests\graphic_8000.png`;
+хоризонталните линии са непрекъснати (без точки). Автоматична проверка без
+принтер и без IrfanView: `python tests\test_render.py`.
+
+### T9 - E2E печат от IrfanView (незавършен)
+
+- 04:14 ч. реален печат от Windows spool (1999 реда) - **OK** (T7).
+- Нов пайплайн: `graphic_long.png` / `graphic_e2e.png` през IrfanView стигат до
+  spool -> Ghostscript -> `render_page` (1000 реда) - конверсията е OK.
+- **Блокер (хардуер)**: принтерът започна да къса BLE връзката веднага след
+  connect - `bleak.exc.BleakError: Not connected` още при pre-командите
+  (`A3/AF/A4/BE`). Същото се случва и с `tests\test_print.py` (240 реда), т.е.
+  проблемът не е в bridge логиката. Нужно е: power cycle на MX06, зареждане и
+  проверка на хартията (виж `docs/TROUBLESHOOTING.md`).
+
 ## Изводи
 - Протоколът на bridge.py работи.
 - Събуждането на принтера (бутон) е задължително условие след sleep.

@@ -6,6 +6,10 @@ spool/*
 tests/*.log
 tests/*.err
 
+# Generated test artifacts (recreate with scripts/make_test_graphic.py etc.)
+iv_tests/
+tests/graphic_*.png
+
 # Python cache
 __pycache__/
 *.pyc

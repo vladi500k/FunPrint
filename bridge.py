@@ -21,6 +21,7 @@ SPOOL_DIR = r"C:\FunPrintBridge\spool"
 PS_PORT_FILE = os.path.join(SPOOL_DIR, "print_output.ps")
 LOCK_FILE = os.path.join(SPOOL_DIR, "active.lock")
 PRINTER_WIDTH = 384
+MAX_RENDER_ZOOM = 16.0  # cap for re-rendering small/narrow PDF content
 
 SERVICE_UUID = "0000ae30-0000-1000-8000-00805f9b34fb"
 ADV_UUID = "0000af30-0000-1000-8000-00805f9b34fb"  # advertised UUID variant
@@ -63,14 +64,8 @@ def prep_img(img):
     gray = img.convert("L")
     bbox = gray.point(lambda p: 255 if p < 245 else 0).getbbox()
     if bbox:
-        top = max(0, bbox[1] - 10)
-        bottom = min(img.height, bbox[3] + 15)
-        if img.width > img.height * 0.6:
-            img = img.crop(
-                (max(0, bbox[0] - 6), top, min(img.width, bbox[2] + 6), bottom)
-            )
-        else:
-            img = img.crop((0, top, img.width, bottom))
+        # exact content bbox -> exact aspect ratio (margins distorted narrow content)
+        img = img.crop(bbox)
 
     w, h = img.size
     # Завъртане само за истински landscape изображения (снимки), не за
@@ -170,6 +165,73 @@ async def print_imgs(imgs):
             else:
                 print(f"\n[ГРЕШКА ПРИ ПЕЧАТ] {e}\n")
 
+def native_page_image(page):
+    """Return the page's bitmap at native resolution if the page is just one
+    unrotated image (that is how IrfanView prints a graphic). Rendering such a
+    page instead would resample the bitmap and turn 1-2 px lines into dots."""
+    infos = page.get_image_info(xrefs=True)
+    if len(infos) != 1 or len(page.get_images()) != 1:
+        return None
+    if page.get_text().strip() or page.get_drawings():
+        return None
+    info = infos[0]
+    w, h = info["width"], info["height"]
+    x0, y0, x1, y1 = info["bbox"]
+    bw, bh = x1 - x0, y1 - y0
+    if w < 2 or h < 2 or bw <= 0 or bh <= 0:
+        return None
+    # rotated or skewed placement -> let the renderer handle it
+    if abs((bw / bh) - (w / h)) / (w / h) > 0.02:
+        return None
+    doc = page.parent
+    pix = pymupdf.Pixmap(doc, info["xref"])
+    if pix.n != 3:
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+    return Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+
+
+def render_page(page):
+    """Render one PDF page to an image for the 384-dot print head.
+
+    A page that is a single bitmap (IrfanView print) is taken at native
+    resolution. Otherwise the content is located with a fixed 2x probe render
+    and, if narrower than the head, the page is re-rendered (clipped to the
+    content area) at the exact zoom that maps it to PRINTER_WIDTH dots - so an
+    A4 "Best fit" print of a tall graphic keeps full 1:1 detail.
+    """
+    native = native_page_image(page)
+    if native is not None:
+        return native
+
+    probe_zoom = 2.0
+    pix = page.get_pixmap(
+        matrix=pymupdf.Matrix(probe_zoom, probe_zoom),
+        colorspace=pymupdf.csGRAY, alpha=False,
+    )
+    probe = Image.frombytes("L", [pix.width, pix.height], pix.samples)
+    bbox = probe.point(lambda p: 255 if p < 245 else 0).getbbox()
+    if not bbox:
+        return probe
+
+    # bbox in PDF points
+    x0, y0, x1, y1 = (c / probe_zoom for c in bbox)
+    bw, bh = x1 - x0, y1 - y0
+    if bw <= 0 or bh <= 0:
+        return probe
+
+    zoom = min(MAX_RENDER_ZOOM, max(probe_zoom, PRINTER_WIDTH / bw))
+    pad = 2.0  # keep antialiased edges of the content inside the clip
+    clip = pymupdf.Rect(
+        max(page.rect.x0, x0 - pad), max(page.rect.y0, y0 - pad),
+        min(page.rect.x1, x1 + pad), min(page.rect.y1, y1 + pad),
+    )
+    pix = page.get_pixmap(
+        matrix=pymupdf.Matrix(zoom, zoom), clip=clip,
+        colorspace=pymupdf.csGRAY, alpha=False,
+    )
+    return Image.frombytes("L", [pix.width, pix.height], pix.samples)
+
+
 async def handle_job(gs):
     print("\n--- ЗАСЕЧЕН НОВ ДОКУМЕНТ ЗА ПЕЧАТ ---")
     print("[INFO] Изчакване Windows да приключи записа на файла...")
@@ -207,8 +269,6 @@ async def handle_job(gs):
             "-dNOPAUSE",
             "-dBATCH",
             "-sDEVICE=pdfwrite",
-            "-dDownsampleColorImages=true",
-            "-dColorImageResolution=200",
             f"-sOutputFile={temp_pdf}",
             temp_ps,
         ],
@@ -224,10 +284,7 @@ async def handle_job(gs):
     doc = pymupdf.open(temp_pdf)
     imgs = []
     for p in doc:
-        pix = p.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
-        imgs.append(
-            Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-        )
+        imgs.append(render_page(p))
     doc.close()
 
     if imgs and os.environ.get("FPB_CONTINUOUS", "") == "1" and len(imgs) > 1:
