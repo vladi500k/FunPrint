@@ -58,6 +58,12 @@ Start_FunPrint.bat
   python tests\test_print.py --continuous   # 384x3000 тестов strip
   ```
 
+## Тестове / Tests
+Реални резултати (2026-12-25): виж [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)
+- BLE откриване на MX06 (RSSI -49 dBm) + GATT връзка - OK
+- Кратък печат: 240 реда - OK
+- Непрекъснат печат: **3000 реда ≈ 37.5 cm** термо хартия без прекъсване - OK
+
 ## Снимки / Photos
 ![Spec card](photos/spec-card.png)
 ![Test pattern](photos/test-pattern.png)

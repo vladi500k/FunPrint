@@ -15,6 +15,7 @@ PS_PORT_FILE = os.path.join(SPOOL_DIR, "print_output.ps")
 PRINTER_WIDTH = 384
 
 SERVICE_UUID = "0000ae30-0000-1000-8000-00805f9b34fb"
+ADV_UUID = "0000af30-0000-1000-8000-00805f9b34fb"  # advertised UUID variant
 CHAR_WRITE_UUID = "0000ae01-0000-1000-8000-00805f9b34fb"
 CHAR_NOTIFY_UUID = "0000ae02-0000-1000-8000-00805f9b34fb"
 
@@ -94,7 +95,7 @@ async def find_mx06():
         for addr, (d, adv) in devs.items():
             name = (d.name or adv.local_name or "").upper()
             uuids = [u.lower() for u in (adv.service_uuids or [])]
-            if "MX06" in name or SERVICE_UUID in uuids:
+            if "MX06" in name or SERVICE_UUID in uuids or ADV_UUID in uuids:
                 print(
                     f"[2/3] MX06 е открит [{addr}] (Сигнал: {adv.rssi} dBm)"
                 )

@@ -11,6 +11,7 @@ except ImportError:
     sys.exit(1)
 
 SERVICE_UUID = "0000ae30-0000-1000-8000-00805f9b34fb"
+ADV_UUID = "0000af30-0000-1000-8000-00805f9b34fb"
 
 
 async def main():
@@ -21,7 +22,7 @@ async def main():
     for addr, (d, adv) in sorted(devs.items()):
         name = d.name or adv.local_name or "(no name)"
         uuids = [u.lower() for u in (adv.service_uuids or [])]
-        hit = SERVICE_UUID in uuids or "MX06" in name.upper()
+        hit = SERVICE_UUID in uuids or ADV_UUID in uuids or "MX06" in name.upper()
         mark = " <== PRINTER" if hit else ""
         print(f"  {addr}  {name}  RSSI={adv.rssi} dBm  uuids={uuids}{mark}")
         if hit:

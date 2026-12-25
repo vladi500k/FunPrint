@@ -4,8 +4,16 @@
   "device_class": "BLE thermal printer, 58mm (portable photo/receipt printer)",
   "ble": {
     "service_uuid": "0000ae30-0000-1000-8000-00805f9b34fb",
+    "advertised_uuid": "0000af30-0000-1000-8000-00805f9b34fb",
     "write_uuid": "0000ae01-0000-1000-8000-00805f9b34fb",
     "notify_uuid": "0000ae02-0000-1000-8000-00805f9b34fb",
+    "extra_chars": [
+      "0000ae03-0000-1000-8000-00805f9b34fb (write)",
+      "0000ae04-0000-1000-8000-00805f9b34fb (notify)",
+      "0000ae05-0000-1000-8000-00805f9b34fb (indicate)",
+      "0000ae10-0000-1000-8000-00805f9b34fb (read/write)",
+      "service 0000ae3a: chars ae3b (write), ae3c (notify)"
+    ],
     "known_address_example": "F1:12:09:BD:CB:D9"
   },
   "paper": {

@@ -18,8 +18,10 @@
 | Елемент | UUID |
 |---|---|
 | Service | `0000ae30-0000-1000-8000-00805f9b34fb` |
+| Advertising UUID (scan) | `0000af30-0000-1000-8000-00805f9b34fb` |
 | Write characteristic | `0000ae01-0000-1000-8000-00805f9b34fb` |
 | Notify characteristic | `0000ae02-0000-1000-8000-00805f9b34fb` |
+| Допълнителни | ae03(w), ae04(n), ae05(ind), ae10(rw), service ae3a: ae3b(w), ae3c(n) |
 
 ## Софтуерна архитектура (Windows)
 ```
