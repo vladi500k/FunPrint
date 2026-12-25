@@ -9,15 +9,16 @@ import subprocess
 import sys
 import time
 
-sys.path.insert(0, r"C:\FunPrintBridge")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 import bridge  # prep_img / constants
 
 IV = r"C:\Program Files\IrfanView\i_view64.exe"
-SPOOL_DIR = r"C:\FunPrintBridge\spool"
+SPOOL_DIR = os.path.join(ROOT, "spool")
 SPOOL_FILE = os.path.join(SPOOL_DIR, "print_output.ps")
-WORK = r"C:\FunPrintBridge\iv_tests"
+WORK = os.path.join(ROOT, "iv_tests")
 BASE_INI = os.path.join(os.environ["APPDATA"], "IrfanView", "i_view64.ini")
-IMG = os.environ.get("FPB_PROBE_IMG", r"C:\FunPrintBridge\tests\graphic_long.png")
+IMG = os.environ.get("FPB_PROBE_IMG", os.path.join(ROOT, "tests", "graphic_long.png"))
 GS = glob.glob(r"C:\Program Files\gs\gs*\bin\gswin64c.exe")[0]
 
 

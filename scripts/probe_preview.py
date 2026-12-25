@@ -3,8 +3,9 @@
 Uses the real pipeline (bridge.render_page + bridge.prep_img), so the preview
 is exactly what goes to the 384-dot print head.
 """
+import os
 import sys
-sys.path.insert(0, r"C:\FunPrintBridge")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bridge
 import pymupdf
 from PIL import Image

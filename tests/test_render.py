@@ -12,7 +12,8 @@ import os
 import sys
 import tempfile
 
-sys.path.insert(0, r"C:\FunPrintBridge")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 import bridge  # noqa: E402
 import pymupdf  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402

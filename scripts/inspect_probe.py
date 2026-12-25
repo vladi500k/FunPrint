@@ -1,6 +1,7 @@
 """Inspect a probe PDF: replicate bridge rows and count horizontal line groups."""
+import os
 import sys
-sys.path.insert(0, r"C:\FunPrintBridge")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bridge
 import pymupdf
 from PIL import Image

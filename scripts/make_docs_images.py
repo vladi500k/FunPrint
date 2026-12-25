@@ -10,10 +10,11 @@ All images are produced locally (no external/copyrighted photos):
 Usage: python scripts/make_docs_images.py
 """
 import os
+import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r"C:\FunPrintBridge"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHOTOS = os.path.join(ROOT, "photos")
 TESTS = os.path.join(ROOT, "tests")
 URL = "github.com/vladi500k/FunPrint"
@@ -30,11 +31,12 @@ YELLOW = "#e3b341"
 
 
 def font(name, size):
-    for f in (name, "segoeui.ttf"):
-        try:
-            return ImageFont.truetype(os.path.join(r"C:\Windows\Fonts", f), size)
-        except Exception:
-            continue
+    for f in (name, "segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"):
+        for d in (r"C:\Windows\Fonts", "/usr/share/fonts/truetype/dejavu", "/Library/Fonts"):
+            try:
+                return ImageFont.truetype(os.path.join(d, f), size)
+            except Exception:
+                continue
     return ImageFont.load_default()
 
 
@@ -174,6 +176,15 @@ def make_architecture():
 
 def make_print_sample():
     src_path = os.path.join(TESTS, "graphic_long.png")
+    if not os.path.exists(src_path):
+        # generate the standard 384x2000 test strip (as in CI, where test PNGs are not committed)
+        os.makedirs(TESTS, exist_ok=True)
+        import subprocess
+        subprocess.run(
+            [sys.executable, os.path.join(ROOT, "scripts", "make_test_graphic.py"),
+             src_path, "2000"],
+            check=True,
+        )
     src = Image.open(src_path).convert("L")
     W, H = 1200, 860
     img = Image.new("RGB", (W, H), "#e7ebf0")
@@ -223,8 +234,23 @@ def make_print_sample():
 
 def make_console():
     log_path = os.path.join(TESTS, "bridge_e2e_irfan.log")
-    with open(log_path, encoding="utf-8", errors="replace") as f:
-        lines = [ln.rstrip() for ln in f if ln.strip()][6:]
+    if os.path.exists(log_path):
+        with open(log_path, encoding="utf-8", errors="replace") as f:
+            lines = [ln.rstrip() for ln in f if ln.strip()][6:]
+    else:
+        # sample from a real E2E IrfanView print (tests/*.log are not committed)
+        lines = [
+            "--- ЗАСЕЧЕН НОВ ДОКУМЕНТ ЗА ПЕЧАТ ---",
+            "[INFO] Изчакване Windows да приключи записа на файла...",
+            "[INFO] Конвертиране на 35853 байта в PDF чрез Ghostscript...",
+            "[1/3] Търсене на MX06 по Bluetooth...",
+            " -> Опит 1/5: MX06 не е открит. Проверете дали е включен...",
+            "[2/3] MX06 е открит [F1:12:09:BD:CB:D9] (Сигнал: -59 dBm)",
+            "[3/3] Свързан! Изпращане на данни към принтера...",
+            " -> Печат на страница 1/1 (1000 реда)...",
+            "",
+            "[ГОТОВО] Разпечатано успешно!",
+        ]
 
     W = 1200
     lh = 30

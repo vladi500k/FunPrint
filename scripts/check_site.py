@@ -9,7 +9,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-ROOT = r"C:\FunPrintBridge"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 PAGES = [os.path.join(DOCS, "index.html"), os.path.join(DOCS, "bg", "index.html")]
 
