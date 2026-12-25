@@ -26,7 +26,8 @@ SITE = "https://vladi500k.github.io/FunPrint/"
 
 # --- partner / affiliate configuration (fill in, then re-run this script) -----
 AFFILIATE = {
-    "amazon_tag": "",       # Amazon Associates, e.g. "vladi500k-20"
+    "amazon_tag": "",       # Amazon.com Associates tag, e.g. "vladi500k-20"
+    "amazon_de_tag": "",    # Amazon.de (EU) Associates tag, e.g. "vladi500k-21"
     "flipkart_affid": "",   # Flipkart affiliate id (affid)
     "ebay_campid": "",      # eBay Partner Network campaign id
     "aliexpress_link": "",  # full portal link, e.g. "https://s.click.aliexpress.com/e/_ABC123"
@@ -56,6 +57,17 @@ STORES = [
               "58 mm BLE принтер (384 точки). Гледай за Bluetooth LE, не SPP.",
         "btn_en": "Search on Amazon",
         "btn_bg": "Търси в Amazon",
+    },
+    {
+        "id": "amazon_de",
+        "name": "Amazon (EU)",
+        "url": "https://www.amazon.de/s?k=MX06+58mm+thermal+printer",
+        "en": "Amazon.de search for \"MX06 58mm thermal printer\" - for buyers in the EU "
+              "(fast shipping, no customs). Also available on amazon.co.uk, .fr, .it, .es.",
+        "bg": "Търсене в Amazon.de за \"MX06 58mm thermal printer\" - за купувачи в ЕС "
+              "(бърза доставка, без мито). Има го и в amazon.co.uk, .fr, .it, .es.",
+        "btn_en": "Search on Amazon.de",
+        "btn_bg": "Търси в Amazon.de",
     },
     {
         "id": "aliexpress",
@@ -179,13 +191,16 @@ def store_url(store):
     """Return (url, is_affiliate). Appends the configured tracking id when present."""
     url = store["url"]
     sep = "&" if "?" in url else "?"
-    if store["id"] == "amazon" and AFFILIATE["amazon_tag"]:
-        return url + sep + "tag=" + AFFILIATE["amazon_tag"], True
-    if store["id"] == "flipkart" and AFFILIATE["flipkart_affid"]:
+    sid = store["id"]
+    if sid in ("amazon", "amazon_de"):
+        tag = AFFILIATE["amazon_tag"] if sid == "amazon" else AFFILIATE["amazon_de_tag"]
+        if tag:
+            return url + sep + "tag=" + tag, True
+    if sid == "flipkart" and AFFILIATE["flipkart_affid"]:
         return url + sep + "affid=" + AFFILIATE["flipkart_affid"], True
-    if store["id"] == "ebay" and AFFILIATE["ebay_campid"]:
+    if sid == "ebay" and AFFILIATE["ebay_campid"]:
         return url + "&campid=" + AFFILIATE["ebay_campid"] + "&customid=funprintbridge&toolid=10001&mkevt=1", True
-    if store["id"] == "aliexpress" and AFFILIATE["aliexpress_link"]:
+    if sid == "aliexpress" and AFFILIATE["aliexpress_link"]:
         return AFFILIATE["aliexpress_link"], True
     return url, False
 
@@ -371,6 +386,18 @@ def main():
         print(f"  {'AFFILIATE' if aff else 'plain    '}  {store['id']:<11} {url}")
     if not any(store_url(s)[1] for s in STORES):
         print("\n  -> no partner id configured yet: all links are plain product/search URLs")
+        print("     see AFFILIATE_CHECKLIST.md for how to get the ids")
+    # gentle format checks (see AFFILIATE_CHECKLIST.md)
+    if AFFILIATE["amazon_tag"] and not AFFILIATE["amazon_tag"].endswith(("-20", "-21", "-22")):
+        print("  WARNING: amazon_tag usually ends with -20 (US) or -21 (EU), e.g. name-20")
+    if AFFILIATE["amazon_de_tag"] and not AFFILIATE["amazon_de_tag"].endswith("-21"):
+        print("  WARNING: amazon_de_tag usually ends with -21, e.g. name-21")
+    if AFFILIATE["ebay_campid"] and not AFFILIATE["ebay_campid"].isdigit():
+        print("  WARNING: ebay_campid is a numeric campaign id (e.g. 5338123456)")
+    if AFFILIATE["aliexpress_link"] and not AFFILIATE["aliexpress_link"].startswith("http"):
+        print("  WARNING: aliexpress_link must be a full https://s.click.aliexpress.com/... link")
+    if AFFILIATE["flipkart_affid"] and " " in AFFILIATE["flipkart_affid"]:
+        print("  WARNING: flipkart_affid must not contain spaces")
 
 
 if __name__ == "__main__":
