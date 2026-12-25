@@ -118,16 +118,27 @@ PRINT DONE
 хоризонталните линии са непрекъснати (без точки). Автоматична проверка без
 принтер и без IrfanView: `python tests\test_render.py`.
 
-### T9 - E2E печат от IrfanView (незавършен)
+### T9 - E2E печат от IrfanView (Windows spool -> BLE -> хартия)
 
-- 04:14 ч. реален печат от Windows spool (1999 реда) - **OK** (T7).
-- Нов пайплайн: `graphic_long.png` / `graphic_e2e.png` през IrfanView стигат до
-  spool -> Ghostscript -> `render_page` (1000 реда) - конверсията е OK.
-- **Блокер (хардуер)**: принтерът започна да къса BLE връзката веднага след
-  connect - `bleak.exc.BleakError: Not connected` още при pre-командите
-  (`A3/AF/A4/BE`). Същото се случва и с `tests\test_print.py` (240 реда), т.е.
-  проблемът не е в bridge логиката. Нужно е: power cycle на MX06, зареждане и
-  проверка на хартията (виж `docs/TROUBLESHOOTING.md`).
+```powershell
+python scripts\make_test_graphic.py C:\FunPrintBridge\tests\graphic_e2e.png 1000
+& 'C:\Program Files\IrfanView\i_view64.exe' C:\FunPrintBridge\tests\graphic_e2e.png '/print=FunPrint MX06'
+```
+```
+--- ЗАСЕЧЕН НОВ ДОКУМЕНТ ЗА ПЕЧАТ ---
+[INFO] Конвертиране на 35853 байта в PDF чрез Ghostscript...
+[2/3] MX06 е открит [F1:12:09:BD:CB:D9] (Сигнал: -59 dBm)
+[3/3] Свързан! Изпращане на данни към принтера...
+ -> Печат на страница 1/1 (1000 реда)...
+[ГОТОВО] Разпечатано успешно!
+```
+Резултат: **OK** - графика 384x1000, отпечатана от IrfanView (A4 "Best fit") през
+новия пайплайн (native bitmap -> 1000 реда 1:1). Лог: `tests\bridge_e2e_irfan.log`.
+
+Забележка (хардуер): преди това принтерът късаше BLE връзката веднага след
+connect (`Not connected` още при pre-командите, същото и с `tests\test_print.py`).
+Причина: прекъснат печат + изтощена батерия. След зареждане (и power cycle)
+печатът мина. Виж `docs/TROUBLESHOOTING.md`.
 
 ## Изводи
 - Протоколът на bridge.py работи.
