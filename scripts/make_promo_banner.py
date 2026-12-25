@@ -273,6 +273,73 @@ def dashed(d, y, x0=18, x1=W - 18, dash=7, gap=5, width=2, fill=0):
         x += dash + gap
 
 
+URL_TEXT = {
+    "en": {
+        "file": "promo-banner-url.png",
+        "lines": ["VLADI500K.", "GITHUB.IO", "/FUNPRINT"],
+        "sub": "PRINT FROM ANY WINDOWS APP",
+        "foot": "MIT - free - open source",
+        "blocks": 10,
+    },
+    "bg": {
+        "file": "promo-banner-url-bg.png",
+        "lines": ["VLADI500K.", "GITHUB.IO", "/FUNPRINT", "/BG"],
+        "sub": "ПЕЧАТ ОТ ВСЯКА WINDOWS ПРОГРАМА",
+        "foot": "MIT - безплатно - open source",
+        "blocks": 8,
+    },
+}
+
+
+def make_url_banner(lang, url=None, target_h=3200):
+    """Long banner that is ONLY the URL, in huge uppercase letters, alternating black/white blocks."""
+    t = URL_TEXT[lang]
+    lines = list(t["lines"])
+    if url:
+        host = url.split("//")[-1].strip("/").upper()
+        head, _, path = host.partition("/")
+        dot = head.rfind(".")
+        lines = [head[: dot + 1], head[dot + 1:]] + (["/" + path] if path else [])
+
+    img = Image.new("L", (W, 4400), 255)
+    d = ImageDraw.Draw(img)
+
+    band_h = 96
+    d.rectangle((0, 0, W - 1, band_h - 1), fill=0)
+    centered_band(d, "FunPrintBridge", font("segoeuib.ttf", 44), band_h)
+
+    y = band_h + 22
+    centered(d, t["sub"], fit(d, t["sub"], "segoeuib.ttf", 22), y)
+    y += 34
+    dashed(d, y)
+    y += 24
+
+    line_h = 84
+    pad = 22
+    for i in range(t["blocks"]):
+        black = i % 2 == 0
+        bh = len(lines) * line_h + pad * 2
+        d.rectangle((0, y, W - 1, y + bh - 1), fill=0 if black else 255)
+        yy = y + pad
+        for ln in lines:
+            f = fit(d, ln, "segoeuib.ttf", 80, W - 22)
+            centered(d, ln, f, yy, fill=255 if black else 0)
+            yy += line_h
+        y += bh
+
+    dashed(d, y + 20)
+    y += 40
+    centered(d, t["foot"], fit(d, t["foot"], "segoeui.ttf", 18), y)
+    y += 28
+
+    bbox = img.point(lambda p: 255 if p < 245 else 0).getbbox()
+    if bbox:
+        img = img.crop(bbox)
+    if target_h and abs(img.height - target_h) > 250:
+        print(f"note: height {img.height} rows (~{img.height / 8:.0f} mm), target ~{target_h}")
+    return save(img, t["file"])
+
+
 def make_long_banner(lang, url=None, target_h=2700):
     """Long receipt-style banner: the URL in big letters, no QR code."""
     t = LONG_TEXT[lang]
@@ -358,14 +425,17 @@ def make_long_banner(lang, url=None, target_h=2700):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="FunPrintBridge promo banners (384 dots)")
     ap.add_argument("--lang", choices=("en", "bg", "both"), default="both")
-    ap.add_argument("--style", choices=("qr", "long", "both"), default="both",
-                    help="qr = square banner with QR code, long = long receipt with the URL")
+    ap.add_argument("--style", choices=("qr", "long", "url", "both", "all"), default="both",
+                    help="qr = square banner with QR code, long = long receipt, "
+                         "url = long banner with only the URL in huge letters, both = qr+long, all = everything")
     ap.add_argument("--url", help="override the QR target / the URL text")
     args = ap.parse_args()
     os.makedirs(PHOTOS, exist_ok=True)
     langs = ("en", "bg") if args.lang == "both" else (args.lang,)
     for lang in langs:
-        if args.style in ("qr", "both"):
+        if args.style in ("qr", "both", "all"):
             make_banner(lang, args.url)
-        if args.style in ("long", "both"):
+        if args.style in ("long", "both", "all"):
             make_long_banner(lang, args.url)
+        if args.style in ("url", "all"):
+            make_url_banner(lang, args.url)

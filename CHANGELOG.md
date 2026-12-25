@@ -17,8 +17,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 - `bridge.py`: `FPB_ROW_DELAY` (default `0.025` s) and `FPB_DENSITY` (default `0x45`)
   environment variables, plus row progress logging - long strips (~3000 rows) print
   reliably when the BLE link drops under load (`FPB_ROW_DELAY=0.04 FPB_DENSITY=0x35`).
-- `scripts/make_promo_banner.py`: `--style qr|long` - the new long receipt banner
-  (384x2934, ~37 cm, URL block repeated, no QR) for EN and BG.
+- `scripts/make_promo_banner.py`: `--style qr|long|url` - the square QR banner, the long
+  receipt banner (384x2970, ~37 cm) and the **URL-only banner** (`promo-banner-url.png`,
+  384x3200, EN + BG) where the URL is printed in huge uppercase letters in alternating
+  black/white blocks along the 40 cm strip.
+
 
 ### Changed
 - Main pages: `#buy` is now a short teaser that links to the Shop tab; the nav has a Shop entry.
