@@ -11,7 +11,12 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-PAGES = [os.path.join(DOCS, "index.html"), os.path.join(DOCS, "bg", "index.html")]
+PAGES = [
+    os.path.join(DOCS, "index.html"),
+    os.path.join(DOCS, "bg", "index.html"),
+    os.path.join(DOCS, "shop", "index.html"),
+    os.path.join(DOCS, "bg", "shop", "index.html"),
+]
 
 errors = []
 
@@ -54,7 +59,7 @@ for page in PAGES:
 try:
     tree = ET.parse(os.path.join(DOCS, "sitemap.xml"))
     urls = [e.text for e in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    check(len(urls) == 2, f"sitemap.xml: {len(urls)} urls")
+    check(len(urls) == 4, f"sitemap.xml: {len(urls)} urls")
 except Exception as e:
     check(False, f"sitemap.xml invalid: {e}")
 

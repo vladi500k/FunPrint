@@ -32,3 +32,6 @@ url.txt
 # Logs anywhere
 *.log
 *.err
+
+# Generated promo material (recreate with scripts/make_*.py)
+promo/

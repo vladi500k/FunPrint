@@ -17,13 +17,17 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"
 
 SPOOL_DIR = r"C:\FunPrintBridge\spool"
 PS_PORT_FILE = os.path.join(SPOOL_DIR, "print_output.ps")
 LOCK_FILE = os.path.join(SPOOL_DIR, "active.lock")
 PRINTER_WIDTH = 384
 MAX_RENDER_ZOOM = 16.0  # cap for re-rendering small/narrow PDF content
+# Long strips (~1000+ rows) draw more current; if BLE drops with "Not connected"
+# mid-print, slow the row feed or lower the print density (see docs/TROUBLESHOOTING.md).
+ROW_DELAY = float(os.environ.get("FPB_ROW_DELAY", "0.025"))  # seconds between rows
+DENSITY = int(os.environ.get("FPB_DENSITY", "0x45"), 0)  # AF 00 <density> heat energy
 
 SERVICE_UUID = "0000ae30-0000-1000-8000-00805f9b34fb"
 ADV_UUID = "0000af30-0000-1000-8000-00805f9b34fb"  # advertised UUID variant
@@ -132,7 +136,7 @@ async def print_imgs(imgs):
                     print(f" -> Печат на страница {idx}/{len(imgs)} ({len(rows)} реда)...")
                     for c, p in [
                         (0xA3, [0x00]),
-                        (0xAF, [0x00, 0x45]),
+                        (0xAF, [0x00, DENSITY]),
                         (0xA4, [0x33]),
                         (0xBE, [0x01]),
                     ]:
@@ -145,8 +149,9 @@ async def print_imgs(imgs):
                         await cl.write_gatt_char(
                             CHAR_WRITE_UUID, pkt(0xA2, r), response=False
                         )
-                        await asyncio.sleep(0.025)
+                        await asyncio.sleep(ROW_DELAY)
                         if r_i > 0 and r_i % 100 == 0:
+                            print(f"    ...{r_i}/{len(rows)} реда")
                             await asyncio.sleep(0.2)
 
                     await cl.write_gatt_char(

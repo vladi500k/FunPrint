@@ -37,7 +37,7 @@
   "description": "Print from any Windows application to the FunPrint MX06 / FunPrint Mini 58 mm Bluetooth LE thermal printer. PostScript spool file to PDF to 384-dot bitmap to BLE, with endless paper support.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.4",
+  "softwareVersion": "1.5",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "inLanguage": ["en", "bg"],
@@ -56,6 +56,7 @@
       <a href="#how">How it works</a>
       <a href="#install">Install</a>
       <a class="hide-sm" href="#faq">FAQ</a>
+      <a href="shop/">Shop</a>
       <a href="https://github.com/vladi500k/FunPrint" rel="noopener">GitHub</a>
       <a href="bg/" hreflang="bg" lang="bg">Български</a>
     </nav>
@@ -162,35 +163,15 @@ python tests\test_print.py --continuous</code></pre>
   </section>
 
   <section id="buy">
-    <h2>Where to buy <small>the printer this bridge is made for</small></h2>
+    <h2>Where to buy <small>marketplace links live in the Shop tab</small></h2>
     <p class="sub">FunPrintBridge is built and tested on the <strong>FunPrint MX06</strong> (also sold as
       <strong>FunPrint Mini</strong>): 58 mm paper, 384 dots, BLE service <code>0000ae30-...</code>.
-      One listing that ships the printer together with 5 paper rolls:</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Flipkart (IN)</h3>
-        <p><a href="https://www.flipkart.com/milestone-mx06-58mm-receipt-label-thermal-bluetooth-printer-5pcs-roll/p/itm494d199c815c8" rel="noopener nofollow">Milestone MX06 58mm Receipt + Label Thermal Bluetooth Printer + 5pcs Roll</a><br>
-          seller MilestonePrinters · 203 dpi · 1000 mAh · auto cutter</p>
-      </div>
-      <div class="card">
-        <h3>Any 58 mm "cat printer"</h3>
-        <p>Other clones that expose BLE service <code>0000ae30-...</code> and the <code>0x51 0x78</code>
-          protocol should work - test with <code>python tests\test_print.py --connect-only</code>.</p>
-      </div>
+      Listings, searches, photos, what to check before buying and the affiliate disclosure are on the
+      dedicated Shop page.</p>
+    <div class="cta">
+      <a class="btn primary" href="shop/">Open the Shop</a>
+      <a class="btn" href="shop/#check">What to check before buying</a>
     </div>
-    <div class="shots">
-      <figure>
-        <img src="assets/img/mx06-shop-4.jpg" width="800" height="800" loading="lazy"
-             alt="FunPrint MX06 in the box: printer, 5 thermal paper rolls and a USB cable">
-        <figcaption>What you get: the MX06 printer, 5 rolls of 57 mm thermal paper and a USB cable.</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/img/mx06-shop-1.jpg" width="800" height="800" loading="lazy"
-             alt="FunPrint MX06 paired with a phone over Bluetooth">
-        <figcaption>The same device the vendor app talks to - FunPrintBridge replaces the phone app on Windows.</figcaption>
-      </figure>
-    </div>
-    <p class="sub">Third-party marketplace listing: price, stock and shipping vary; the photos belong to the seller.</p>
   </section>
 
   <section id="faq">
@@ -225,9 +206,9 @@ python tests\test_print.py --continuous</code></pre>
     </details>
     <details>
       <summary>Where can I buy the FunPrint MX06 / FunPrint Mini?</summary>
-      <p>Look for a 58 mm Bluetooth LE "cat printer" with service <code>0000ae30-...</code>. One marketplace listing that ships the MX06 with 5 paper rolls:
-        <a href="https://www.flipkart.com/milestone-mx06-58mm-receipt-label-thermal-bluetooth-printer-5pcs-roll/p/itm494d199c815c8" rel="noopener nofollow">Milestone MX06 58mm Receipt + Label Thermal Bluetooth Printer + 5pcs Roll</a>
-        (Flipkart, seller MilestonePrinters) - see <a href="#buy">Where to buy</a>.</p>
+      <p>Look for a 58 mm Bluetooth LE "cat printer" with service <code>0000ae30-...</code>. Marketplace
+        listings and searches (Flipkart, Amazon, AliExpress, eBay) are on the <a href="shop/">Shop page</a>,
+        together with what to check before buying and the affiliate disclosure.</p>
     </details>
   </section>
 </main>

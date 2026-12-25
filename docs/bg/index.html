@@ -37,7 +37,7 @@
   "description": "Печат от всяка Windows програма към FunPrint MX06 / FunPrint Mini 58 mm Bluetooth LE термопринтер. PostScript файл към PDF към 384-точков bitmap към BLE, с безкрайна хартия.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.4",
+  "softwareVersion": "1.5",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "inLanguage": ["bg", "en"],
@@ -55,6 +55,7 @@
       <a href="#how">Как работи</a>
       <a href="#install">Инсталация</a>
       <a class="hide-sm" href="#faq">Въпроси</a>
+      <a href="shop/">Магазин</a>
       <a href="https://github.com/vladi500k/FunPrint" rel="noopener">GitHub</a>
       <a href="../" hreflang="en" lang="en">English</a>
     </nav>
@@ -161,35 +162,15 @@ python tests\test_print.py --continuous</code></pre>
   </section>
 
   <section id="buy">
-    <h2>Откъде да се купи <small>принтерът, за който е направен мостът</small></h2>
+    <h2>Откъде да се купи <small>линковете са в таб „Магазин“</small></h2>
     <p class="sub">FunPrintBridge е разработен и тестван на <strong>FunPrint MX06</strong> (продаван и като
       <strong>FunPrint Mini</strong>): 58 mm хартия, 384 точки, BLE service <code>0000ae30-...</code>.
-      Една обява, която дава принтера заедно с 5 ролки хартия:</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Flipkart (Индия)</h3>
-        <p><a href="https://www.flipkart.com/milestone-mx06-58mm-receipt-label-thermal-bluetooth-printer-5pcs-roll/p/itm494d199c815c8" rel="noopener nofollow">Milestone MX06 58mm Receipt + Label Thermal Bluetooth Printer + 5pcs Roll</a><br>
-          продавач MilestonePrinters · 203 dpi · 1000 mAh · автоматичен нож</p>
-      </div>
-      <div class="card">
-        <h3>Всеки 58 mm "cat printer"</h3>
-        <p>Други клонинги с BLE service <code>0000ae30-...</code> и протокол <code>0x51 0x78</code>
-          би трябвало да работят - провери с <code>python tests\test_print.py --connect-only</code>.</p>
-      </div>
+      Обявите, търсенията, снимките, какво да провериш преди покупка и информацията за партньорските
+      линкове са на отделната страница „Магазин“.</p>
+    <div class="cta">
+      <a class="btn primary" href="shop/">Отвори магазина</a>
+      <a class="btn" href="shop/#check">Какво да провериш преди покупка</a>
     </div>
-    <div class="shots">
-      <figure>
-        <img src="../assets/img/mx06-shop-4.jpg" width="800" height="800" loading="lazy"
-             alt="FunPrint MX06 в кутията: принтер, 5 ролки термо хартия и USB кабел">
-        <figcaption>Какво има в кутията: принтерът MX06, 5 ролки 57 mm термо хартия и USB кабел.</figcaption>
-      </figure>
-      <figure>
-        <img src="../assets/img/mx06-shop-1.jpg" width="800" height="800" loading="lazy"
-             alt="FunPrint MX06, свързан с телефон по Bluetooth">
-        <figcaption>Същото устройство, с което говори приложението на производителя - FunPrintBridge заменя телефона на Windows.</figcaption>
-      </figure>
-    </div>
-    <p class="sub">Обявата е на трета страна (маркетплейс): цената, наличността и доставката се менят; снимките са на продавача.</p>
   </section>
 
   <section id="faq">
@@ -224,9 +205,9 @@ python tests\test_print.py --continuous</code></pre>
     </details>
     <details>
       <summary>Откъде може да се купи FunPrint MX06 / FunPrint Mini?</summary>
-      <p>Търсете 58 mm Bluetooth LE "cat printer" с service <code>0000ae30-...</code>. Една обява, която дава MX06 с 5 ролки хартия:
-        <a href="https://www.flipkart.com/milestone-mx06-58mm-receipt-label-thermal-bluetooth-printer-5pcs-roll/p/itm494d199c815c8" rel="noopener nofollow">Milestone MX06 58mm Receipt + Label Thermal Bluetooth Printer + 5pcs Roll</a>
-        (Flipkart, продавач MilestonePrinters) - виж <a href="#buy">Откъде да се купи</a>.</p>
+      <p>Търсете 58 mm Bluetooth LE "cat printer" с service <code>0000ae30-...</code>. Обяви и търсения
+        (Flipkart, Amazon, AliExpress, eBay) има на страницата <a href="shop/">Магазин</a>, заедно с
+        какво да провериш преди покупка и информацията за партньорските линкове.</p>
     </details>
   </section>
 </main>
