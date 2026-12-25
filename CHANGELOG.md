@@ -24,6 +24,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 - Main pages: `#buy` is now a short teaser that links to the Shop tab; the nav has a Shop entry.
 - `sitemap.xml` and `scripts/check_site.py` now cover 4 pages (main + shop, EN + BG).
 
+### Support
+- New **Support** section (README EN/BG + GitHub Pages EN/BG) with a funny "send a bonus" text:
+  Revolut (`revolut.me/kpacu500`) and Binance Pay (`app.binance.com/uni-qr/8aJjj37u`, QR in
+  `photos/binance-qr.png`). The long promo banner now prints the Revolut link too.
+
 ## [1.4.0] - 2026-12-25
 
 ### Added

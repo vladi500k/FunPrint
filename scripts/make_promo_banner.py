@@ -95,7 +95,8 @@ LONG_TEXT = {
         ],
         "sections3": [
             ("LIKE IT? SEND A BONUS", [
-                "Revolut / Binance - links on the site",
+                "Revolut: revolut.me/kpacu500",
+                "Binance Pay: QR on the site",
                 "Sponsoring unlocks nothing - everything",
                 "is already unlocked. It only makes the",
                 "author smile and the printer print",
@@ -156,7 +157,8 @@ LONG_TEXT = {
         ],
         "sections3": [
             ("ХАРЕСА ЛИ ТЕ? ПРАТИ БОНУС", [
-                "Revolut / Binance - линковете са на сайта",
+                "Revolut: revolut.me/kpacu500",
+                "Binance Pay: QR код на сайта",
                 "Спонсорството не отключва нищо -",
                 "всичко вече е отключено. То просто",
                 "кара автора да се усмихне, а принтера -",

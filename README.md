@@ -145,6 +145,22 @@ The bridge is built and tested on the **FunPrint MX06** (also sold as **FunPrint
 > `python scripts\make_shop.py` - the links then carry the tracking parameter and
 > `rel="sponsored noopener nofollow"`. The page always shows the affiliate disclosure.
 
+### Support the project
+
+FunPrintBridge is free (MIT) and stays free - nothing is locked, no feature sits behind a paywall.
+If it saved you a phone app, a vendor driver or a small nervous breakdown, you can send a bonus:
+
+| | |
+|---|---|
+| **Revolut** | [revolut.me/kpacu500](https://revolut.me/kpacu500) - opens Revolut with the recipient already filled in |
+| **Binance Pay** | [app.binance.com/uni-qr/8aJjj37u](https://app.binance.com/uni-qr/8aJjj37u) (User-a0cd44ae) - or scan the QR below |
+
+<img src="photos/binance-qr.png" alt="Binance Pay QR code for FunPrintBridge (User-a0cd44ae)" width="232" height="328">
+
+Sponsoring unlocks nothing - everything is already unlocked. It only makes the author smile and the
+printer print one more receipt. The printer cannot count money, but it can print a receipt for your
+generosity.
+
 ### License
 
 MIT - see [LICENSE](LICENSE).
@@ -279,6 +295,23 @@ python tests\test_print.py --continuous
 > Попълни речника `AFFILIATE` там (`amazon_tag`, `flipkart_affid`, `ebay_campid`, `aliexpress_link`) и
 > пусни `python scripts\make_shop.py` - линковете получават tracking параметър и
 > `rel="sponsored noopener nofollow"`. Страницата винаги показва affiliate disclosure.
+
+### Дарение
+
+FunPrintBridge е безплатен (MIT) и такъв си остава - нищо не е заключено и няма функции зад платена
+стена. Ако ти е спестил едно приложение на телефона, един фирмен драйвер или една малка нервна криза,
+можеш да пратиш бонус:
+
+| | |
+|---|---|
+| **Revolut** | [revolut.me/kpacu500](https://revolut.me/kpacu500) - отваря Revolut с попълнен получател |
+| **Binance Pay** | [app.binance.com/uni-qr/8aJjj37u](https://app.binance.com/uni-qr/8aJjj37u) (User-a0cd44ae) - или сканирай QR кода отдолу |
+
+<img src="photos/binance-qr.png" alt="Binance Pay QR код за FunPrintBridge (User-a0cd44ae)" width="232" height="328">
+
+Спонсорството не отключва нищо - всичко вече е отключено. То просто кара автора да се усмихне, а
+принтера - да отпечата още един касов бон. Принтерът не умее да брои пари, но умее да отпечата бележка
+за твоята щедрост.
 
 ### Лиценз
 
