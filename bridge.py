@@ -10,8 +10,16 @@ from bleak import BleakClient, BleakScanner
 from PIL import Image, ImageEnhance
 import pymupdf
 
+# Console/file output safety: never crash on Cyrillic under cp1252 redirection
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 SPOOL_DIR = r"C:\FunPrintBridge\spool"
 PS_PORT_FILE = os.path.join(SPOOL_DIR, "print_output.ps")
+LOCK_FILE = os.path.join(SPOOL_DIR, "active.lock")
 PRINTER_WIDTH = 384
 
 SERVICE_UUID = "0000ae30-0000-1000-8000-00805f9b34fb"
@@ -65,7 +73,9 @@ def prep_img(img):
             img = img.crop((0, top, img.width, bottom))
 
     w, h = img.size
-    if w > h * 1.2:
+    # Завъртане само за истински landscape изображения (снимки), не за
+    # широки и ниски текстови блокове (иначе 1 ред текст става 3000+ реда).
+    if w > h * 1.2 and h >= 120:
         print(" -> Отчетен Landscape режим -> завъртане на 90 градуса...")
         img = img.rotate(90, expand=True)
 
@@ -257,6 +267,12 @@ async def main_loop():
     print("Пуснете печат от която и да е програма в Windows...\n")
 
     while True:
+        # heartbeat: watcher.pyw проверява active.lock, за да не пуска дубликати
+        try:
+            with open(LOCK_FILE, "a"):
+                os.utime(LOCK_FILE, None)
+        except OSError:
+            pass
         if os.path.exists(PS_PORT_FILE) and os.path.getsize(PS_PORT_FILE) > 0:
             await handle_job(gs)
         await asyncio.sleep(0.5)
